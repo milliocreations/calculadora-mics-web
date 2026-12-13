@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Calculadora MiCs</title>
+<!-- Fuente de la casa: Plus Jakarta Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* Paleta clara (la de Millio Library) + azul MiCs */
+  :root{
+    color-scheme: light dark;
+    --bg:#edf2fa; --panel:#fdfdfd; --panel-2:#eef3fc; --key:#edf2fa; --key-hover:#dfe9f8; --display:#e3ecff;
+    --text:#202124; --muted:#666b73; --border:#e2e4e8;
+    --blue:#0051ff; --blue-dark:#0040cc; --blue-soft:#e3ecff; --blue-text:#0051ff;
+    --danger:#d92d20; --danger-soft:#fdecea;
+    --shadow:0 24px 60px rgba(16,24,64,.14), 0 4px 16px rgba(16,24,64,.08);
+    /* Paleta exacta de la app móvil (createPalette en MainActivity.kt) */
+    --calc-bg:#edf3ff; --calc-surface:#f9f9f9; --calc-text:#17181a; --calc-secondary:#555b66;
+    --calc-number:#f9f9f9; --calc-operator:#dbe8ff; --calc-selected:#c7d9fb; --calc-border:#d4e0f5;
+    --calc-expr:#969696; --calc-equals-text:#fff;
+  }
+  /* Paleta oscura cuando el sistema está en oscuro y no se fuerza claro */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0e1016; --panel:#17181b; --panel-2:#24262b; --key:#24262b; --key-hover:#2e3036; --display:#16294f;
+      --text:#f4f5f7; --muted:#b9bdc6; --border:#3a3d44;
+      --blue-soft:#16294f; --blue-text:#8fb0ff; --danger:#ff8a7a; --danger-soft:#3a1f1c;
+      --shadow:0 24px 60px rgba(0,0,0,.5), 0 4px 16px rgba(0,0,0,.4);
+      --calc-bg:#020c24; --calc-surface:#06132f; --calc-text:#f9f9f9; --calc-secondary:#c6d0e5;
+      --calc-number:#03194d; --calc-operator:#06132f; --calc-selected:#0a245c; --calc-border:#18305d;
+      --calc-equals-text:#020c24;
+    }
+  }
+  /* Paleta oscura forzada desde el selector de tema */
+  :root[data-theme="dark"]{
+    --bg:#0e1016; --panel:#17181b; --panel-2:#24262b; --key:#24262b; --key-hover:#2e3036; --display:#16294f;
+    --text:#f4f5f7; --muted:#b9bdc6; --border:#3a3d44;
+    --blue-soft:#16294f; --blue-text:#8fb0ff; --danger:#ff8a7a; --danger-soft:#3a1f1c;
+    --shadow:0 24px 60px rgba(0,0,0,.5), 0 4px 16px rgba(0,0,0,.4);
+    --calc-bg:#020c24; --calc-surface:#06132f; --calc-text:#f9f9f9; --calc-secondary:#c6d0e5;
+    --calc-number:#03194d; --calc-operator:#06132f; --calc-selected:#0a245c; --calc-border:#18305d;
+    --calc-equals-text:#020c24;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    background:var(--bg); color:var(--text);
+    /* Deja hueco para la barra inferior del móvil */
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; border:0; background:none; color:inherit; min-height:2.25rem}
+  button:focus-visible, a:focus-visible{outline:3px solid var(--blue); outline-offset:2px}
+
+  /* Distribución de página web (referencia calculadora.org): cabecera fina,
+     titular grande y la calculadora en columnas con aire alrededor */
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px}
+  .site-head{border-bottom:1px solid var(--border)}
+  .site-head .wrap{display:flex; align-items:center; gap:16px; min-height:68px}
+  .wordmark{font-size:1.22rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+    color:inherit; text-decoration:none}
+  .wordmark span{color:var(--blue-text)}
+  .wordmark:hover span{text-decoration:underline; text-underline-offset:3px}
+  .site-nav{margin-left:auto; display:flex; align-items:center; gap:4px}
+  .site-nav button{
+    padding:9px 18px; border-radius:999px; font-size:.95rem; font-weight:600; color:var(--muted);
+  }
+  .site-nav button:hover{color:var(--blue-text)}
+  .site-nav button[aria-pressed="true"]{background:var(--blue); color:#fff; font-weight:700}
+  .app{padding-bottom:56px}
+  .hero{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:32px; padding:52px 0 36px}
+  .hero .kicker{font-size:.8rem; font-weight:800; letter-spacing:.14em; color:var(--muted); margin:0 0 14px}
+  .hero h1{margin:0; font-size:clamp(2.4rem,4.6vw,3.7rem); line-height:1.08; letter-spacing:-.03em; font-weight:800}
+  .hero h1 .soft{display:block; font-weight:500; color:var(--muted)}
+  .hero h1 .dot{color:var(--blue-text)}
+  .hero .sub{margin:20px 0 0; font-size:1.08rem; line-height:1.55; color:var(--muted); max-width:34em}
+  /* Botón «Usar la aplicación» en azul MiCs y, a su costado y del mismo
+     alto, el icono de Google Play que enlaza directo a la tienda */
+  .install-row{display:flex; gap:10px; margin-top:26px; align-items:stretch}
+  .use-app-btn{
+    height:52px; padding:0 22px; border-radius:14px; background:var(--blue); color:#fff;
+    font-size:1rem; font-weight:700; display:flex; align-items:center; gap:9px;
+    text-decoration:none;
+  }
+  .use-app-btn:hover{background:var(--blue-dark)}
+  .play-btn{
+    width:52px; height:52px; flex:none; border-radius:14px; background:var(--panel);
+    border:1px solid var(--border); display:grid; place-items:center;
+  }
+  .play-btn:hover{border-color:var(--blue-text)}
+  .play-btn svg{width:26px; height:26px}
+  .install-note{margin:10px 0 0; color:var(--muted); font-size:.86rem}
+  .hero-note{align-self:end; justify-self:end; max-width:320px; border-left:1px solid var(--border); padding-left:22px;
+    display:flex; gap:12px; color:var(--muted); font-size:.95rem; line-height:1.5}
+  .hero-note svg{width:20px; height:20px; flex:none; color:var(--blue-text); margin-top:2px}
+  .hero-note strong{color:var(--text); display:block}
+  /* Tres columnas: calculadora, historial y tarjetas laterales */
+  .layout{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,.95fr) minmax(0,1.05fr);
+    gap:18px; align-items:stretch}
+  .rail{display:flex; flex-direction:column; gap:18px}
+  .rail-label{font-size:.92rem; font-weight:700; margin:2px 0 -6px}
+  .rail-card{
+    text-align:left; width:100%; border-radius:24px; padding:22px; display:flex; gap:14px;
+    align-items:flex-start; background:var(--blue-soft); color:var(--text);
+  }
+  .rail-card:hover{filter:brightness(.985)}
+  .rail-card .rc-icon{
+    width:44px; height:44px; flex:none; border-radius:14px; display:grid; place-items:center;
+    background:var(--panel); color:var(--blue-text);
+  }
+  .rail-card .rc-icon svg{width:22px; height:22px}
+  .rail-card h3{margin:2px 0 4px; font-size:1.05rem; font-weight:800}
+  .rail-card p{margin:0; color:var(--muted); font-size:.92rem; line-height:1.5}
+  .rail-card>span:nth-child(2){min-width:0}
+  .rail-card .rc-arrow{margin-left:auto; font-size:1.15rem; color:var(--muted); flex:none}
+  .rail-card.dark{background:#0a1e4a; color:#fff; flex-direction:column; gap:10px; padding:26px}
+  .rail-card.dark .rc-kicker{font-size:.75rem; font-weight:800; letter-spacing:.14em; color:#8fb0ff}
+  .rail-card.dark h3{font-size:1.55rem; line-height:1.2; letter-spacing:-.02em}
+  .rail-card.dark p{color:#c3d4f5}
+  .rail-card.dark .rc-go{
+    margin-top:8px; width:46px; height:46px; border-radius:999px; background:var(--blue);
+    color:#fff; display:grid; place-items:center; font-size:1.2rem;
+  }
+  .rail-card.plain{background:var(--panel); border:1px solid var(--border)}
+  /* Franja breve de uso y pie, como el contenido bajo la calculadora */
+  .usage{display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:56px;
+    border-top:1px solid var(--border); padding-top:34px}
+  .usage h3{margin:0 0 8px; font-size:1.02rem; font-weight:800}
+  .usage p{margin:0; color:var(--muted); line-height:1.6; font-size:.95rem}
+  .site-foot{border-top:1px solid var(--border); margin-top:48px; padding:22px 0 8px;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    color:var(--muted); font-size:.88rem; font-weight:600}
+  .site-foot a{color:inherit; text-decoration:none}
+  .site-foot a:hover{color:var(--blue-text); text-decoration:underline; text-underline-offset:3px}
+
+  /* La calculadora, idéntica a la app móvil: fondo propio, sin tarjeta
+     blanca ni pantalla enmarcada, teclas casi cuadradas de radio 6 y
+     separación de 4, como en MainActivity.kt */
+  .calc{
+    position:relative; overflow:hidden;
+    width:100%; display:flex; flex-direction:column;
+    background:var(--calc-bg); color:var(--calc-text);
+    border:1px solid var(--calc-border); border-radius:12px;
+    padding:6px 5px; gap:4px;
+  }
+  [hidden]{display:none !important}
+
+  /* Barra superior de la app: ☰, modos sutiles, historial ◷ y deshacer ↶,
+     todo como texto plano, sin círculos */
+  .topbar{display:flex; align-items:center; height:38px; padding:0 2px}
+  .topbar .spacer{flex:1}
+  .glyph-btn{
+    min-height:38px; padding:0 10px; display:grid; place-items:center;
+    color:var(--calc-text); line-height:1;
+  }
+  .glyph-btn.menu-glyph{font-size:23px}
+  .glyph-btn.history-glyph{font-size:21px; color:var(--calc-secondary); padding:0 8px}
+  .glyph-btn.undo-glyph{font-size:25px; color:var(--calc-secondary); padding:0 12px}
+  .glyph-btn:disabled{opacity:.4; cursor:default}
+  /* Botones Estándar / Científica sutiles, como en la app */
+  .segmented{display:flex; gap:2px}
+  .segmented button{
+    padding:6px 9px; font-size:13px; font-weight:400; color:var(--calc-secondary); min-height:34px;
+  }
+  .segmented button[aria-pressed="true"]{color:var(--blue); font-weight:700}
+
+  /* Menú lateral de la app: cajón sobre la calculadora con velo oscuro */
+  .drawer-scrim{
+    position:absolute; inset:0; z-index:39; background:rgba(0,0,0,.30);
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .drawer-scrim.on{opacity:1; pointer-events:auto}
+  .menu-panel{
+    position:absolute; top:0; bottom:0; left:0; z-index:40; width:78%; max-width:340px;
+    background:var(--calc-surface); color:var(--calc-text);
+    border-radius:0 18px 18px 0; padding:12px 10px;
+    display:none; flex-direction:column; gap:5px;
+  }
+  .menu-panel.open{display:flex; animation:drawer-in .22s ease}
+  @keyframes drawer-in{from{transform:translateX(-105%)} to{transform:translateX(0)}}
+  .menu-close{align-self:flex-start; font-size:24px; padding:8px; min-height:40px; line-height:1}
+  .menu-title{margin:4px 0 8px 10px; color:var(--calc-secondary); font-size:14px; font-weight:600}
+  .menu-label{margin:4px 0 2px 10px; color:var(--calc-secondary); font-size:14px; font-weight:600}
+  .menu-item{
+    width:100%; display:flex; align-items:center; gap:12px; text-align:left;
+    padding:12px 10px; border-radius:9px; font-size:14px; min-height:48px; color:var(--calc-text);
+  }
+  .menu-item .bar{width:3px; height:24px; border-radius:4px; flex:none}
+  .menu-item .glyph{font-size:19px; line-height:1}
+  .menu-item .check{margin-left:auto; color:var(--blue); font-weight:800; visibility:hidden}
+  .menu-item[aria-checked="true"], .menu-item[aria-pressed="true"]{background:var(--calc-selected); font-weight:600}
+  .menu-item[aria-checked="true"] .bar{background:var(--blue)}
+  .menu-item[aria-checked="true"] .glyph{color:var(--blue)}
+  .menu-item[aria-pressed="true"] .check{visibility:visible}
+  .menu-spacer{flex:1}
+  .menu-foot{margin:0 0 4px 10px; color:var(--calc-secondary); font-size:11px}
+
+  /* Pantalla de la app: operación pequeña en gris y número grande en
+     negrita, a la derecha y sin caja */
+  .display{
+    /* Si la columna vecina es más alta (tablet en vertical), el alto
+       extra va a la pantalla y las teclas quedan pegadas abajo,
+       sin hueco vacío tras la última fila */
+    flex:1;
+    min-height:150px; padding:0 10px;
+    display:flex; flex-direction:column; justify-content:center; align-items:flex-end;
+    overflow:hidden;
+  }
+  .calc.sci .display{min-height:128px}
+  .last-line{color:var(--calc-expr); font-size:18px; text-align:right; word-break:break-all; min-height:1.35em}
+  .expr{
+    font-size:58px; font-weight:700; line-height:1.15; text-align:right;
+    word-break:break-all; max-width:100%;
+  }
+  .expr.long{font-size:40px} .expr.xlong{font-size:28px}
+  .preview{font-size:14px; color:var(--danger); text-align:right}
+  .preview:empty{display:none}
+
+  /* Fila DEG / F-E: solo en Científica, texto plano como en la app */
+  .deg-row{display:none; align-items:center; height:22px}
+  .calc.sci .deg-row{display:flex}
+  .deg-row button{padding:2px 10px; font-size:14px; color:var(--calc-secondary); min-height:22px}
+  .deg-row button.on{color:var(--blue)}
+
+  /* Fila de memoria: MC MR M+ M− MS como texto plano repartido */
+  .memory-row{display:flex; align-items:center; height:30px}
+  .memory-row button{
+    flex:1; padding:4px 2px; font-size:14px; font-weight:400; color:var(--calc-secondary);
+  }
+  .memory-row button.has-memory{color:var(--blue)}
+
+  /* Trigonometría y Función: solo en Científica, como en la app */
+  .sci-tools{display:none; position:relative; align-items:center; height:36px}
+  .calc.sci .sci-tools{display:flex}
+  .tool-btn{padding:6px 8px; font-size:14px; color:var(--calc-text); min-height:36px}
+  .tool-panel{
+    position:absolute; top:calc(100% + 2px); left:0; z-index:35; min-width:168px;
+    background:var(--calc-surface); border:1px solid var(--calc-border); border-radius:8px;
+    box-shadow:0 10px 30px rgba(2,12,36,.18); padding:6px 0; display:none;
+  }
+  .tool-panel.func{left:150px}
+  .tool-panel.open{display:block}
+  .tool-panel button{
+    width:100%; text-align:left; min-height:44px; padding:10px 16px;
+    font-size:15px; color:var(--calc-text);
+  }
+  .tool-panel button:hover{background:var(--calc-selected)}
+
+  /* Teclado: 4 columnas en Estándar y 5 en Científica, como la app */
+  .keypad{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; grid-auto-rows:72px}
+  .calc.sci .keypad{grid-template-columns:repeat(5,1fr); grid-auto-rows:58px}
+
+  /* Teclas de la app: radio 6, planas, peso normal */
+  .key{
+    border-radius:6px; background:var(--calc-operator); color:var(--calc-text);
+    font-size:21px; font-weight:400; display:grid; place-items:center; user-select:none;
+    transition:background .1s ease;
+  }
+  .key.num{background:var(--calc-number); font-size:30px}
+  .key.plain-num{background:var(--calc-number)}
+  .key.op{font-size:27px}
+  .key.equals{background:var(--blue); color:var(--calc-equals-text); font-size:27px}
+  .key:active, .key.selected{background:var(--calc-selected)}
+  .key.equals:active{background:var(--blue-dark)}
+  .calc.sci .key{font-size:20px}
+  .calc.sci .key.num{font-size:28px}
+  .calc.sci .key.sci-fn{font-size:19px}
+  .calc.sci .key.op, .calc.sci .key.equals{font-size:20px}
+  .calc.sci .key.comma{font-size:20px}
+
+  /* Historial: columna lateral en pantallas grandes */
+  .history{
+    display:flex; flex-direction:column;
+    background:var(--panel); border:1px solid var(--border); border-radius:26px;
+    box-shadow:var(--shadow); padding:22px; gap:10px; min-height:0;
+  }
+  .history h2{margin:0; font-size:1.05rem; font-weight:800}
+  .history-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .history-clear{font-size:.82rem; font-weight:700; color:var(--muted); padding:8px 10px; border-radius:999px}
+  .history-clear:hover{color:var(--danger); background:var(--danger-soft)}
+  .history-list{overflow-y:auto; display:flex; flex-direction:column; gap:6px; min-height:0; padding-right:2px}
+  .history-item{
+    text-align:right; padding:12px 14px; border-radius:16px; background:var(--panel-2);
+    display:flex; flex-direction:column; gap:2px; width:100%;
+  }
+  .history-item:hover{background:var(--blue-soft)}
+  .history-item .h-expr{color:var(--muted); font-size:.92rem; word-break:break-all}
+  .history-item .h-result{font-weight:800; font-size:1.25rem; word-break:break-all}
+  .history-empty{color:var(--muted); font-size:.92rem; line-height:1.55; margin:auto 6px; text-align:center}
+  .history-empty strong{display:block; color:var(--text); font-size:1.25rem; font-weight:700; margin-bottom:10px}
+
+  /* Fondo oscuro del historial en móvil */
+  .backdrop{display:none}
+
+  /* Calculadora de fechas: se muestra en vez de las teclas, con la
+     paleta y las formas de la app */
+  .date-pad{display:none; flex-direction:column; gap:14px; padding:14px 10px 18px}
+  .calc.dates .date-pad{display:flex}
+  .calc.dates .keypad, .calc.dates .memory-row, .calc.dates .display,
+  .calc.dates .sci-tools, .calc.dates .deg-row{display:none}
+  .date-field{display:flex; flex-direction:column; gap:6px; min-width:0}
+  .date-field label{font-size:14px; color:var(--calc-secondary)}
+  .date-field input, .date-field select{
+    font:inherit; color:var(--calc-text); background:var(--calc-surface);
+    border:1px solid var(--calc-border); border-radius:6px; padding:12px 14px; min-height:48px; width:100%; min-width:0;
+  }
+  .date-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .date-result{
+    background:var(--calc-surface); color:var(--calc-text); border-radius:12px;
+    padding:16px; line-height:1.55; font-size:15px;
+  }
+  .date-result .big{font-size:24px; font-weight:700; display:block}
+  .date-result:empty{display:none}
+  .date-pad .segmented button{font-size:14px; padding:8px 12px}
+
+  /* Móvil: científica encima del teclado, historial como panel deslizante */
+  @media (max-width:759px){
+    .wrap{padding:0 16px}
+    .site-head .wrap{min-height:58px; gap:8px}
+    .wordmark{font-size:.95rem}
+    .site-nav button{padding:6px 9px; font-size:.8rem}
+    .hero{grid-template-columns:1fr; padding:30px 0 24px; gap:20px}
+    .hero-note{justify-self:start}
+    .layout{grid-template-columns:1fr}
+    .usage{grid-template-columns:1fr; gap:20px; margin-top:40px}
+    .app{padding-bottom:36px}
+    .keypad{grid-auto-rows:64px}
+    .calc.sci .keypad{grid-auto-rows:54px}
+    .tool-panel.func{left:0}
+    .display{min-height:132px}
+    .calc.sci .display{min-height:112px}
+    .expr{font-size:48px}
+    .expr.long{font-size:34px} .expr.xlong{font-size:24px}
+    .last-line{font-size:16px}
+    .history{
+      position:fixed; top:0; right:0; bottom:0; z-index:30; width:min(330px,88vw);
+      border-radius:24px 0 0 24px; transform:translateX(105%); transition:transform .25s ease;
+      display:flex; padding-bottom:max(18px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    }
+    .history.open{transform:translateX(0)}
+    .backdrop{
+      display:block; position:fixed; inset:0; z-index:29; background:rgba(10,12,20,.45);
+      opacity:0; pointer-events:none; transition:opacity .25s ease;
+    }
+    .backdrop.on{opacity:1; pointer-events:auto}
+  }
+
+  /* Pantallas medianas: el historial se desliza por encima */
+  @media (min-width:760px) and (max-width:1080px){
+    .layout{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  }
+  @media (max-width:1080px){
+    .history{
+      position:fixed; top:0; right:0; bottom:0; z-index:30; width:min(330px,88vw);
+      max-height:none; border-radius:24px 0 0 24px; transform:translateX(105%);
+      transition:transform .25s ease; display:flex;
+      padding-bottom:max(18px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    }
+    .history.open{transform:translateX(0)}
+    .backdrop{
+      display:block; position:fixed; inset:0; z-index:29; background:rgba(10,12,20,.45);
+      opacity:0; pointer-events:none; transition:opacity .25s ease;
+    }
+    .backdrop.on{opacity:1; pointer-events:auto}
+  }
+
+  /* Apaisado con poca altura: todo más compacto para que nada se corte,
+     como hace la app en horizontal */
+  @media (max-height:540px){
+    .topbar{height:26px}
+    .display{min-height:64px}
+    .calc.sci .display{min-height:54px}
+    .expr{font-size:34px} .last-line{font-size:14px}
+    .memory-row{height:20px}
+    .deg-row{height:18px}
+    .sci-tools{height:28px}
+    .keypad{grid-auto-rows:44px}
+    .calc.sci .keypad{grid-auto-rows:40px}
+    .key{font-size:15px}
+    .key.num{font-size:19px}
+    .key.op, .key.equals{font-size:18px}
+    .calc.sci .key, .calc.sci .key.sci-fn{font-size:15px}
+    .calc.sci .key.num{font-size:19px}
+  }
+
+  @media (max-width:759px){
+    .history{position:static; transform:none; width:auto; max-height:440px; border-radius:24px}
+    .backdrop{display:none !important}
+  }
+
+  /* Respeta a quien prefiere menos movimiento */
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<!-- Cabecera fina de página web: nombre a la izquierda, modos a la derecha -->
+<header class="site-head">
+  <div class="wrap">
+    <!-- Logo: enlaza a la página madre de Millio Creations -->
+    <a class="wordmark" href="https://www.milliocreations.com/" aria-label="Millio Creations, página principal">Calculadora <span>MiCs</span></a>
+    <nav class="site-nav" aria-label="Calculadoras">
+      <button data-nav-mode="std" aria-pressed="true">Estándar</button>
+      <button data-nav-mode="sci" aria-pressed="false">Científica</button>
+      <button data-nav-mode="dates" aria-pressed="false">Fechas</button>
+    </nav>
+  </div>
+</header>
+<main class="app wrap">
+  <!-- Titular grande a la izquierda y nota breve a la derecha -->
+  <section class="hero">
+    <div>
+      <p class="kicker">ESTÁNDAR · CIENTÍFICA · FECHAS</p>
+      <h1>Sencilla, rápida<span class="soft">y clara<span class="dot">.</span></span></h1>
+      <p class="sub">Estándar, científica y fechas en una sola página. Abre, calcula y sigue con lo tuyo.</p>
+      <!-- Usar la aplicación: el botón azul y el icono de Play, al
+           costado y del mismo alto, llevan a instalar la app Android
+           en Google Play (por ahora, la prueba cerrada). -->
+      <div class="install-row">
+        <a class="use-app-btn" href="https://play.google.com/apps/testing/com.milliocreations.micscalculator" target="_blank" rel="noopener">Usar la aplicación</a>
+        <a class="play-btn" href="https://play.google.com/apps/testing/com.milliocreations.micscalculator" target="_blank" rel="noopener" title="Google Play" aria-label="Calculadora MiCs en Google Play (prueba cerrada)">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d2ff" d="M10 5v38l14-19z"/><path fill="#00f076" d="M10 5l21 13.3L24 24z"/><path fill="#ffce00" d="M31 18.3 40 24l-9 5.7L24 24z"/><path fill="#ff3a44" d="M10 43l21-13.3L24 24z"/></svg>
+        </a>
+      </div>
+      <p class="install-note">Android en Google Play · prueba cerrada por ahora</p>
+    </div>
+    <div class="hero-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <div><strong>Sin registro.</strong>Tus cálculos se quedan en tu dispositivo.</div>
+    </div>
+  </section>
+  <div class="layout">
+  <!-- Calculadora -->
+  <section class="calc" id="calc" aria-label="Calculadora MiCs">
+    <!-- Barra superior de la app: ☰, modos sutiles, historial y deshacer -->
+    <div class="topbar">
+      <button class="glyph-btn menu-glyph" id="menuBtn" aria-haspopup="true" aria-expanded="false" title="Menú" aria-label="Abrir menú">☰</button>
+      <!-- Los dos modos principales, sutiles en la pantalla principal -->
+      <div class="segmented" role="group" aria-label="Modo de calculadora">
+        <button id="modeStd" aria-pressed="true">Estándar</button>
+        <button id="modeSci" aria-pressed="false">Científica</button>
+        <button id="modeDates" aria-pressed="false" hidden>Fechas</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="glyph-btn history-glyph" id="historyBtn" aria-pressed="false" title="Historial" aria-label="Mostrar historial">◷</button>
+      <button class="glyph-btn undo-glyph" id="undoBtn" disabled title="Deshacer" aria-label="Deshacer">↶</button>
+    </div>
+
+    <!-- Menú lateral de la app: calculadoras, historial y configuración -->
+    <div class="drawer-scrim" id="drawerScrim"></div>
+    <div class="menu-panel" id="menuPanel" role="menu" aria-label="Menú">
+      <button class="menu-close" id="menuClose" aria-label="Cerrar menú">☰</button>
+      <p class="menu-title">Calculadora MiCs</p>
+      <p class="menu-label">Calculadora</p>
+      <button class="menu-item" role="menuitemradio" aria-checked="true" data-mode="std"><span class="bar"></span><span class="glyph">▦</span><span data-mode-label="std">Estándar</span></button>
+      <button class="menu-item" role="menuitemradio" aria-checked="false" data-mode="sci"><span class="bar"></span><span class="glyph">⚗</span><span data-mode-label="sci">Cambiar a científica</span></button>
+      <button class="menu-item" role="menuitemradio" aria-checked="false" data-mode="dates"><span class="bar"></span><span class="glyph">▤</span><span data-mode-label="dates">Fechas</span></button>
+      <button class="menu-item" id="menuHistory"><span class="bar"></span><span class="glyph">◷</span><span>Historial</span></button>
+      <div class="menu-spacer"></div>
+      <p class="menu-label">⚙&nbsp; Configuración</p>
+      <button class="menu-item" data-theme-btn="light" aria-pressed="false"><span class="bar"></span><span>MiCs Light</span><span class="check">✓</span></button>
+      <button class="menu-item" data-theme-btn="dark" aria-pressed="false"><span class="bar"></span><span>MiCs Dark</span><span class="check">✓</span></button>
+      <button class="menu-item" data-theme-btn="system" aria-pressed="true"><span class="bar"></span><span>Usar la configuración del sistema</span><span class="check">✓</span></button>
+      <p class="menu-foot">Millio Creations</p>
+    </div>
+
+    <!-- Pantalla de la app: operación en gris y número grande -->
+    <div class="display">
+      <div class="last-line" id="lastLine"></div>
+      <div class="expr" id="expr" aria-live="polite">0</div>
+      <div class="preview" id="preview"></div>
+    </div>
+
+    <!-- Fila DEG / F-E: solo en Científica, como en la app -->
+    <div class="deg-row">
+      <button id="degBtn" title="Cambiar entre grados y radianes">DEG</button>
+      <button id="feBtn" title="Notación científica" aria-pressed="false">F-E</button>
+    </div>
+
+    <!-- Memoria: MC MR M+ M− MS como texto plano -->
+    <div class="memory-row" aria-label="Memoria">
+      <button data-mem="mc" title="Borrar memoria">MC</button>
+      <button data-mem="mr" id="memMr" title="Recuperar memoria">MR</button>
+      <button data-mem="mplus" title="Sumar a la memoria">M+</button>
+      <button data-mem="mminus" title="Restar de la memoria">M−</button>
+      <button data-mem="ms" title="Guardar en memoria">MS</button>
+    </div>
+
+    <!-- Trigonometría y Función: desplegables solo en Científica -->
+    <div class="sci-tools">
+      <button class="tool-btn" id="trigBtn" aria-haspopup="true" aria-expanded="false">◿&nbsp; Trigonometría&nbsp; ⌄</button>
+      <button class="tool-btn" id="funcBtn" aria-haspopup="true" aria-expanded="false">ƒ&nbsp; Función&nbsp; ⌄</button>
+      <div class="tool-panel" id="trigPanel" aria-label="Trigonometría">
+        <button data-trig="sin">sin</button>
+        <button data-trig="cos">cos</button>
+        <button data-trig="tan">tan</button>
+      </div>
+      <div class="tool-panel func" id="funcPanel" aria-label="Funciones">
+        <button data-func="log">log</button>
+        <button data-func="ln">ln</button>
+        <button data-func="abs">|x|</button>
+        <button data-func="pow10">10ˣ</button>
+        <button data-func="fact">n!</button>
+        <button data-func="sqrt">√x</button>
+        <button data-func="exp">exp</button>
+        <button data-func="mod">mod</button>
+      </div>
+    </div>
+
+    <!-- Teclado: misma distribución que la app en cada modo -->
+    <div class="keypad" id="keypad" aria-label="Teclado"></div>
+
+    <!-- Calculadora de fechas (solo en modo Fechas) -->
+    <div class="date-pad" id="datePad" aria-label="Calculadora de fechas">
+      <div class="segmented" role="group" aria-label="Tipo de cálculo de fechas">
+        <button id="dateDiffBtn" aria-pressed="true">Diferencia</button>
+        <button id="dateAddBtn" aria-pressed="false">Sumar o restar</button>
+      </div>
+      <!-- Diferencia entre dos fechas -->
+      <div id="dateDiffBox">
+        <div class="date-row">
+          <div class="date-field"><label for="dateFrom">Desde</label><input type="date" id="dateFrom"></div>
+          <div class="date-field"><label for="dateTo">Hasta</label><input type="date" id="dateTo"></div>
+        </div>
+      </div>
+      <!-- Sumar o restar a una fecha -->
+      <div id="dateAddBox" hidden>
+        <div class="date-field"><label for="dateBase">Fecha</label><input type="date" id="dateBase"></div>
+        <div class="date-row" style="margin-top:10px">
+          <div class="date-field"><label for="dateAmount">Cantidad</label><input type="number" id="dateAmount" value="1" min="0" inputmode="numeric"></div>
+          <div class="date-field"><label for="dateUnit">Unidad</label>
+            <select id="dateUnit"><option value="days">Días</option><option value="weeks">Semanas</option><option value="months">Meses</option><option value="years">Años</option></select>
+          </div>
+        </div>
+        <div class="segmented" role="group" aria-label="Sumar o restar" style="margin-top:10px; align-self:flex-start">
+          <button id="datePlusBtn" aria-pressed="true">Sumar +</button>
+          <button id="dateMinusBtn" aria-pressed="false">Restar −</button>
+        </div>
+      </div>
+      <div class="date-result" id="dateResult" aria-live="polite"></div>
+    </div>
+
+  </section>
+
+  <!-- Historial de cálculos -->
+  <aside class="history" id="history" aria-label="Historial">
+    <div class="history-head">
+      <h2>Historial</h2>
+      <button class="history-clear" id="historyClear">Borrar todo</button>
+    </div>
+    <div class="history-list" id="historyList">
+      <p class="history-empty"><strong>Cada cuenta, en su sitio.</strong>Tus resultados aparecerán aquí durante esta visita.</p>
+    </div>
+  </aside>
+  <!-- Tarjetas laterales: acceso a las demás calculadoras -->
+  <div class="rail">
+    <p class="rail-label">Una calculadora para cada momento</p>
+    <button class="rail-card" data-goto-mode="sci">
+      <span class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7 15h10"/></svg></span>
+      <span><h3>Calculadora científica</h3><p>Trigonometría, logaritmos y potencias.</p></span>
+      <span class="rc-arrow">→</span>
+    </button>
+    <button class="rail-card dark" data-goto-mode="dates">
+      <span class="rc-kicker">PARA TUS PLANES</span>
+      <h3>Tus fechas,<br>claras.</h3>
+      <p>Días entre dos fechas, o suma y resta días, semanas, meses y años.</p>
+      <span class="rc-go">→</span>
+    </button>
+    <button class="rail-card plain" data-goto-mode="std">
+      <span class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span>
+      <span><h3>Calculadora estándar</h3><p>Memoria, historial y vista previa mientras escribes.</p></span>
+      <span class="rc-arrow">→</span>
+    </button>
+  </div>
+  <div class="backdrop" id="backdrop"></div>
+  </div>
+
+  <!-- Contenido breve bajo la calculadora -->
+  <section class="usage" aria-label="Cómo se usa">
+    <div><h3>Vista previa al momento</h3><p>Mientras escribes la operación, el resultado aparece en la pantalla antes de pulsar igual.</p></div>
+    <div><h3>Con tu teclado</h3><p>Números y operadores desde el teclado físico: Enter calcula, Retroceso borra un paso y Esc limpia.</p></div>
+    <div><h3>Historial a mano</h3><p>Cada cálculo queda guardado en la columna de historial. Tócalo para reutilizar su resultado.</p></div>
+  </section>
+  <footer class="site-foot">
+    <span>Calculadora MiCs</span>
+    <a href="https://www.milliocreations.com/" aria-label="Millio Creations, página principal">by Millio Creations · MiCs</a>
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* ===== Estado de la calculadora (solo durante esta sesión) ===== */
+var expr = "";            // Expresión interna, ej.: "12+3*sin(30)"
+var justEvaluated = false; // true justo después de pulsar =
+var lastExprDisplay = "";  // Expresión que se resolvió, para mostrarla arriba
+var ans = null;            // Último resultado (tecla Ans)
+var memory = null;         // Valor guardado en memoria
+var angleDeg = true;       // true = grados (DEG), false = radianes (RAD)
+var feMode = false;        // Notación científica F-E activada
+var inverse = false;       // Tecla 2nd: funciones inversas, como en la app
+var undoStack = [];        // Fotos anteriores para deshacer
+var historyItems = [];     // Cálculos hechos en esta sesión
+
+/* ===== Referencias a la pantalla ===== */
+var calcEl = document.getElementById("calc");
+var exprEl = document.getElementById("expr");
+var previewEl = document.getElementById("preview");
+var degBtn = document.getElementById("degBtn");
+var feBtn = document.getElementById("feBtn");
+var undoBtn = document.getElementById("undoBtn");
+
+/* ===== Convertir la expresión interna a texto bonito ===== */
+function toDisplay(s){
+  return s
+    .replace(/\*/g, "×").replace(/\//g, "÷").replace(/-/g, "−")
+    .replace(/\./g, ",").replace(/\^/g, "^")
+    .replace(/asin/g, "sin⁻¹").replace(/acos/g, "cos⁻¹").replace(/atan/g, "tan⁻¹")
+    .replace(/sqrt/g, "√").replace(/abs/g, "|")
+    .replace(/floor/g, "⌊").replace(/ceil/g, "⌈")
+    .replace(/mod/g, " mod ");
+}
+
+/* ===== Formatear un número como resultado (formato español) ===== */
+function formatResult(n){
+  if (!isFinite(n)) throw new Error("No válido");
+  if (n === 0) return "0";
+  var rounded = parseFloat(n.toPrecision(12)); // Quita errores tipo 0,30000000004
+  var abs = Math.abs(rounded);
+  // Con F-E activado, todo se muestra en notación científica
+  if (feMode){
+    var fe = rounded.toExponential(6).split("e");
+    return parseFloat(fe[0]).toString().replace(".", ",") + "×10^" + parseInt(fe[1], 10);
+  }
+  // Números muy grandes o muy pequeños: notación científica
+  if (abs >= 1e12 || abs < 1e-9){
+    var parts = rounded.toExponential(6).split("e");
+    var mantissa = parseFloat(parts[0]).toString().replace(".", ",");
+    var exp = parseInt(parts[1], 10);
+    return mantissa + "×10^" + exp;
+  }
+  return String(rounded).replace(".", ",");
+}
+
+/* ===== Analizador de expresiones (sin usar eval) ===== */
+// Parte el texto en piezas: números, operadores, funciones y constantes
+function tokenize(s){
+  var tokens = [], i = 0;
+  while (i < s.length){
+    var c = s[i];
+    if (c === " "){ i++; continue; }
+    if (/[0-9.]/.test(c)){
+      var num = "";
+      while (i < s.length && /[0-9.]/.test(s[i])) num += s[i++];
+      // Notación científica interna, ej.: 1.5e+21
+      if (s[i] === "e" && /[0-9+-]/.test(s[i + 1] || "")){
+        num += s[i++];
+        if (s[i] === "+" || s[i] === "-") num += s[i++];
+        while (i < s.length && /[0-9]/.test(s[i])) num += s[i++];
+      }
+      if ((num.match(/\./g) || []).length > 1) throw new Error("Número no válido");
+      tokens.push({ type: "num", value: parseFloat(num) });
+      continue;
+    }
+    if (/[a-zA-Z]/.test(c)){
+      var name = "";
+      while (i < s.length && /[a-zA-Z]/.test(s[i])) name += s[i++];
+      if (name === "Ans") tokens.push({ type: "ans" });
+      else if (name === "mod") tokens.push({ type: "mod" }); // Resto de una división
+      else if (name === "e") tokens.push({ type: "num", value: Math.E });
+      else tokens.push({ type: "func", value: name });
+      continue;
+    }
+    if (c === "π"){ tokens.push({ type: "num", value: Math.PI }); i++; continue; }
+    if ("+-*/^%!()".indexOf(c) >= 0){ tokens.push({ type: c }); i++; continue; }
+    throw new Error("Carácter no válido");
+  }
+  return tokens;
+}
+
+// Factorial con función gamma, para que también valga con decimales
+function factorial(x){
+  if (x < 0 && Number.isInteger(x)) throw new Error("No válido");
+  if (Number.isInteger(x) && x >= 0){
+    var r = 1;
+    for (var k = 2; k <= x; k++){ r *= k; if (!isFinite(r)) throw new Error("Demasiado grande"); }
+    return r;
+  }
+  // Aproximación de Lanczos para gamma(x+1)
+  var p = [0.9999999999998099,676.5203681218851,-1259.1392167224028,771.3234287776531,
+           -176.6150291621406,12.507343278686905,-0.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+  var z = x + 1;
+  if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * factorial(-z - 1 + 1) / 1) * 1; // reflexión simple
+  z -= 1;
+  var acc = p[0];
+  for (var j = 1; j < 9; j++) acc += p[j] / (z + j);
+  var t = z + 7.5;
+  return Math.sqrt(2 * Math.PI) * Math.pow(t, z + 0.5) * Math.exp(-t) * acc;
+}
+
+// Aplica una función científica teniendo en cuenta DEG/RAD
+function applyFunc(name, x){
+  var toRad = angleDeg ? Math.PI / 180 : 1;
+  var fromRad = angleDeg ? 180 / Math.PI : 1;
+  switch (name){
+    case "sin": return Math.sin(x * toRad);
+    case "cos": return Math.cos(x * toRad);
+    case "tan": {
+      var t = Math.tan(x * toRad);
+      if (Math.abs(t) > 1e15) throw new Error("No válido");
+      return t;
+    }
+    case "asin": if (x < -1 || x > 1) throw new Error("No válido"); return Math.asin(x) * fromRad;
+    case "acos": if (x < -1 || x > 1) throw new Error("No válido"); return Math.acos(x) * fromRad;
+    case "atan": return Math.atan(x) * fromRad;
+    case "ln": if (x <= 0) throw new Error("No válido"); return Math.log(x);
+    case "log": if (x <= 0) throw new Error("No válido"); return Math.log10(x);
+    case "sqrt": if (x < 0) throw new Error("No válido"); return Math.sqrt(x);
+    case "abs": return Math.abs(x);
+    case "floor": return Math.floor(x);
+    case "ceil": return Math.ceil(x);
+    default: throw new Error("Función no válida");
+  }
+}
+
+// Calcula el valor de una expresión siguiendo el orden de operaciones
+function evaluate(s){
+  var tokens = tokenize(s), pos = 0;
+  function peek(){ return tokens[pos]; }
+  function next(){ return tokens[pos++]; }
+  function expect(type){ if (!peek() || peek().type !== type) throw new Error("Incompleto"); next(); }
+
+  // Sumas y restas
+  function parseExpr(){
+    var v = parseTerm();
+    while (peek() && (peek().type === "+" || peek().type === "-")){
+      var op = next().type, rhs = parseTerm();
+      v = op === "+" ? v + rhs : v - rhs;
+    }
+    return v;
+  }
+  // Multiplicaciones, divisiones y multiplicación implícita: 2(3), 2π, 3sin(30)
+  function parseTerm(){
+    var v = parseUnary();
+    while (peek()){
+      var t = peek().type;
+      if (t === "*" || t === "/" || t === "mod"){
+        next();
+        var rhs = parseUnary();
+        if ((t === "/" || t === "mod") && rhs === 0) throw new Error("No se puede dividir entre 0");
+        v = t === "*" ? v * rhs : t === "/" ? v / rhs : v % rhs;
+      } else if (t === "num" || t === "func" || t === "ans" || t === "("){
+        v = v * parseUnary();
+      } else break;
+    }
+    return v;
+  }
+  // Signo delante: −5, −(2+3)
+  function parseUnary(){
+    if (peek() && peek().type === "-"){ next(); return -parseUnary(); }
+    if (peek() && peek().type === "+"){ next(); return parseUnary(); }
+    return parsePower();
+  }
+  // Potencias (asociativas por la derecha): 2^3^2 = 2^(3^2)
+  function parsePower(){
+    var base = parsePostfix();
+    if (peek() && peek().type === "^"){
+      next();
+      var exp = parseUnary();
+      var r = Math.pow(base, exp);
+      if (isNaN(r)) throw new Error("No válido");
+      return r;
+    }
+    return base;
+  }
+  // Porcentaje y factorial detrás del número: 50% , 5!
+  function parsePostfix(){
+    var v = parsePrimary();
+    while (peek() && (peek().type === "%" || peek().type === "!")){
+      var op = next().type;
+      v = op === "%" ? v / 100 : factorial(v);
+    }
+    return v;
+  }
+  // Números, constantes, paréntesis y funciones
+  function parsePrimary(){
+    var t = next();
+    if (!t) throw new Error("Incompleto");
+    if (t.type === "num") return t.value;
+    if (t.type === "ans"){
+      if (ans === null) throw new Error("Sin resultado anterior");
+      return ans;
+    }
+    if (t.type === "("){
+      var v = parseExpr();
+      expect(")");
+      return v;
+    }
+    if (t.type === "func"){
+      expect("(");
+      var arg = parseExpr();
+      expect(")");
+      return applyFunc(t.value, arg);
+    }
+    throw new Error("Incompleto");
+  }
+
+  var result = parseExpr();
+  if (pos < tokens.length) throw new Error("Incompleto");
+  if (typeof result !== "number" || isNaN(result)) throw new Error("No válido");
+  if (!isFinite(result)) throw new Error("Demasiado grande");
+  return result;
+}
+
+/* ===== Pintar la pantalla, como en la app =====
+   Arriba la operación en gris; abajo, en grande, el número que se está
+   escribiendo o el resultado en vivo de la operación. */
+function render(){
+  document.getElementById("lastLine").textContent =
+    justEvaluated ? lastExprDisplay : toDisplay(expr);
+  var big;
+  if (justEvaluated) big = formatResult(ans);
+  else if (expr === "") big = "0";
+  else if (/[0-9)πe!%]$/.test(expr) && /([+\-*/^%(]|mod|sin|cos|tan|log|ln|sqrt|abs)/.test(expr)){
+    try { big = formatResult(evaluate(expr)); }
+    catch (e) { big = trailingNumber(); }
+  } else big = trailingNumber();
+  exprEl.textContent = big;
+  exprEl.className = "expr" + (big.length > 18 ? " xlong" : big.length > 11 ? " long" : "");
+  previewEl.className = "preview";
+  previewEl.textContent = "";
+  undoBtn.disabled = undoStack.length === 0;
+  document.getElementById("memMr").className = memory !== null ? "has-memory" : "";
+  degBtn.textContent = angleDeg ? "DEG" : "RAD";
+  feBtn.className = feMode ? "on" : "";
+  feBtn.setAttribute("aria-pressed", String(feMode));
+  // La tecla 2nd y el operador pendiente quedan marcados, como en la app
+  var second = keypad.querySelector('[data-key="2nd"]');
+  if (second){
+    second.classList.toggle("selected", inverse);
+    second.setAttribute("aria-pressed", String(inverse));
+  }
+  var pending = { "+": "+", "-": "−", "*": "×", "/": "÷", "^": "xʸ" }[expr.slice(-1)];
+  keypad.querySelectorAll(".key").forEach(function(k){
+    if (k.getAttribute("data-key") !== "2nd")
+      k.classList.toggle("selected", !justEvaluated && k.getAttribute("data-key") === pending);
+  });
+  // Con 2nd, el desplegable de trigonometría muestra las inversas
+  document.querySelectorAll("[data-trig]").forEach(function(b){
+    b.textContent = b.getAttribute("data-trig") + (inverse ? "⁻¹" : "");
+  });
+}
+// Último número escrito en la expresión, para el número grande
+function trailingNumber(){
+  if (expr.endsWith("(")) return "(";
+  var m = expr.match(/[0-9.]+/g);
+  return m ? toDisplay(m[m.length - 1]) : "0";
+}
+
+/* ===== Guardar una foto antes de cambiar, para poder deshacer ===== */
+function snapshot(){
+  undoStack.push({ expr: expr, justEvaluated: justEvaluated, lastExprDisplay: lastExprDisplay });
+  if (undoStack.length > 100) undoStack.shift();
+}
+function undo(){
+  var prev = undoStack.pop();
+  if (!prev) return;
+  expr = prev.expr; justEvaluated = prev.justEvaluated; lastExprDisplay = prev.lastExprDisplay;
+  render();
+}
+
+/* ===== Escribir en la expresión ===== */
+function insert(text){
+  // No cerrar un paréntesis que no se ha abierto
+  if (text === ")" && (expr.match(/\(/g) || []).length <= (expr.match(/\)/g) || []).length) return;
+  // Un número solo puede llevar una coma decimal
+  if (text === "." && /[0-9]*\.[0-9]*$/.test(expr)) return;
+  snapshot();
+  if (justEvaluated){
+    // Tras =: un número o función empieza de cero; un operador sigue con el resultado
+    if (text !== "mod" && (/^-?[0-9.πe(]/.test(text) || /^[a-zA]/.test(text))) expr = "";
+    else expr = String(ans);
+    justEvaluated = false;
+  }
+  // Evita operadores seguidos: el último manda (el menos puede ser signo: 5×−3)
+  if (/^[+\-*/^]$/.test(text) && /[+\-*/^]$/.test(expr)){
+    if (!(text === "-" && /[*/^]$/.test(expr))) expr = expr.replace(/[+\-*/^]+$/, "");
+  }
+  expr += text;
+  render();
+}
+function backspace(){
+  if (expr === "" && !justEvaluated) return;
+  snapshot();
+  if (justEvaluated){ justEvaluated = false; expr = String(ans); }
+  // Borra la función entera si termina en una, ej.: "sin("; si no, un carácter
+  if (/(asin|acos|atan|sin|cos|tan|ln|log|sqrt|abs|floor|ceil|Ans|mod)\(?$/.test(expr)){
+    expr = expr.replace(/(asin|acos|atan|sin|cos|tan|ln|log|sqrt|abs|floor|ceil|Ans|mod)\(?$/, "");
+  } else {
+    expr = expr.slice(0, -1);
+  }
+  render();
+}
+// Tecla CE: borra solo el número que se está escribiendo
+function clearEntry(){
+  snapshot();
+  if (justEvaluated){ expr = ""; justEvaluated = false; lastExprDisplay = ""; }
+  else expr = expr.replace(/[0-9.]+$/, "");
+  render();
+}
+// Tecla 1/x: inverso inmediato del valor actual, como en la app
+function reciprocal(){
+  var v = currentValue();
+  if (v === null) return;
+  if (v === 0){
+    previewEl.className = "preview error";
+    previewEl.textContent = "No se puede dividir entre 0";
+    return;
+  }
+  snapshot();
+  lastExprDisplay = "1/(" + formatResult(v) + ") =";
+  ans = 1 / v;
+  justEvaluated = true;
+  render();
+}
+function clearAll(){
+  if (expr === "" && !justEvaluated) return;
+  snapshot();
+  expr = ""; justEvaluated = false; lastExprDisplay = "";
+  render();
+}
+function toggleSign(){
+  snapshot();
+  if (justEvaluated){ expr = String(ans); justEvaluated = false; }
+  if (expr === "") expr = "-";
+  else if (expr.startsWith("-(") && expr.endsWith(")")) expr = expr.slice(2, -1);
+  else if (/^-?[0-9.]+$/.test(expr)) expr = expr.startsWith("-") ? expr.slice(1) : "-" + expr;
+  else expr = "-(" + expr + ")";
+  render();
+}
+
+/* ===== Pulsar = : calcular, guardar en historial y en Ans ===== */
+function equals(){
+  if (expr.trim() === "" || justEvaluated) return;
+  try {
+    var value = evaluate(expr);
+    snapshot();
+    lastExprDisplay = toDisplay(expr) + " =";
+    ans = value;
+    justEvaluated = true;
+    historyItems.unshift({ expr: toDisplay(expr), value: value });
+    renderHistory();
+    render();
+  } catch (e){
+    previewEl.className = "preview error";
+    previewEl.textContent = e.message === "Incompleto" ? "Expresión incompleta" : e.message;
+  }
+}
+
+/* ===== Historial ===== */
+var historyEl = document.getElementById("history");
+var historyList = document.getElementById("historyList");
+var backdrop = document.getElementById("backdrop");
+var historyBtn = document.getElementById("historyBtn");
+
+function renderHistory(){
+  if (historyItems.length === 0){
+    historyList.innerHTML = '<p class="history-empty"><strong>Cada cuenta, en su sitio.</strong>Tus resultados aparecerán aquí durante esta visita.</p>';
+    return;
+  }
+  historyList.innerHTML = "";
+  historyItems.forEach(function(item){
+    var btn = document.createElement("button");
+    btn.className = "history-item";
+    btn.title = "Usar este resultado";
+    var e = document.createElement("span"); e.className = "h-expr"; e.textContent = item.expr + " =";
+    var r = document.createElement("span"); r.className = "h-result"; r.textContent = formatResult(item.value);
+    btn.appendChild(e); btn.appendChild(r);
+    // Al tocar un cálculo, su resultado entra en la expresión
+    btn.addEventListener("click", function(){
+      insert(String(item.value));
+      if (window.innerWidth <= 1080) toggleHistory(false);
+    });
+    historyList.appendChild(btn);
+  });
+}
+function toggleHistory(force){
+  var open = typeof force === "boolean" ? force : !historyEl.classList.contains("open");
+  historyEl.classList.toggle("open", open);
+  backdrop.classList.toggle("on", open);
+  historyBtn.setAttribute("aria-pressed", String(open));
+  if (open && window.innerWidth <= 759) historyEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (open && window.innerWidth > 1080) historyEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+historyBtn.addEventListener("click", function(){ toggleHistory(); });
+backdrop.addEventListener("click", function(){ toggleHistory(false); });
+document.getElementById("historyClear").addEventListener("click", function(){
+  historyItems = []; renderHistory();
+});
+
+/* ===== Memoria: MC, MR, M+, M−, MS ===== */
+// Valor actual: el resultado si se acaba de calcular, o la expresión evaluada
+function currentValue(){
+  if (justEvaluated) return ans;
+  if (expr.trim() === "") return null;
+  try { return evaluate(expr); } catch (e) { return null; }
+}
+document.querySelectorAll("[data-mem]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var action = btn.getAttribute("data-mem");
+    if (action === "mc"){ memory = null; }
+    else if (action === "mr"){ if (memory !== null) insert(String(memory)); return; }
+    else {
+      var v = currentValue();
+      if (v === null) return;
+      if (action === "ms") memory = v;
+      if (action === "mplus") memory = (memory || 0) + v;
+      if (action === "mminus") memory = (memory || 0) - v;
+    }
+    render();
+  });
+});
+undoBtn.addEventListener("click", undo);
+
+/* ===== Teclado: misma distribución que la app en cada modo ===== */
+var keypad = document.getElementById("keypad");
+function numKey(n){ return { label: n, cls: "num", insert: n }; }
+// Raíz, logaritmo y logaritmo natural respetan la tecla 2nd
+function sqrtKey(){ insert(inverse ? "^2" : "sqrt("); }
+function logKey(){ insert(inverse ? "10^(" : "log("); }
+function lnKey(){ insert(inverse ? "e^(" : "ln("); }
+// Tecla exp: multiplica por diez elevado a lo que se escriba
+function expKey(){
+  insert(justEvaluated || /[0-9)πe!%]$/.test(expr) ? "*10^(" : "10^(");
+}
+var stdKeys = [
+  { label: "%", insert: "%", aria: "Porcentaje" },
+  { label: "CE", action: clearEntry, aria: "Borrar entrada" },
+  { label: "C", action: clearAll, aria: "Borrar todo" },
+  { label: "⌫", action: backspace, aria: "Borrar último" },
+  { label: "1/x", action: reciprocal, aria: "Inverso" },
+  { label: "x²", insert: "^2", aria: "Elevar al cuadrado" },
+  { label: "√x", action: sqrtKey, aria: "Raíz cuadrada" },
+  { label: "÷", cls: "op", insert: "/", aria: "Dividir" },
+  numKey("7"), numKey("8"), numKey("9"),
+  { label: "×", cls: "op", insert: "*", aria: "Multiplicar" },
+  numKey("4"), numKey("5"), numKey("6"),
+  { label: "−", cls: "op", insert: "-", aria: "Restar" },
+  numKey("1"), numKey("2"), numKey("3"),
+  { label: "+", cls: "op", insert: "+", aria: "Sumar" },
+  { label: "±", cls: "plain-num", action: toggleSign, aria: "Cambiar signo" },
+  numKey("0"),
+  { label: ",", cls: "num", insert: ".", aria: "Coma decimal" },
+  { label: "=", cls: "equals", action: equals, aria: "Igual" }
+];
+var sciKeys = [
+  { label: "2nd", cls: "sci-fn", action: function(){ inverse = !inverse; render(); }, aria: "Funciones inversas" },
+  { label: "π", insert: "π", aria: "Pi" },
+  { label: "e", insert: "e", aria: "Número e" },
+  { label: "C", action: clearAll, aria: "Borrar todo" },
+  { label: "⌫", action: backspace, aria: "Borrar último" },
+  { label: "x²", cls: "sci-fn", insert: "^2", aria: "Elevar al cuadrado" },
+  { label: "1/x", cls: "sci-fn", action: reciprocal, aria: "Inverso" },
+  { label: "|x|", cls: "sci-fn", insert: "abs(", aria: "Valor absoluto" },
+  { label: "exp", cls: "sci-fn", action: expKey, aria: "Por diez elevado a" },
+  { label: "mod", cls: "sci-fn", insert: "mod", aria: "Resto de una división" },
+  { label: "²√x", cls: "sci-fn", action: sqrtKey, aria: "Raíz cuadrada" },
+  { label: "(", insert: "(", aria: "Abrir paréntesis" },
+  { label: ")", insert: ")", aria: "Cerrar paréntesis" },
+  { label: "n!", insert: "!", aria: "Factorial" },
+  { label: "÷", cls: "op", insert: "/", aria: "Dividir" },
+  { label: "xʸ", cls: "sci-fn", insert: "^", aria: "Potencia" },
+  numKey("7"), numKey("8"), numKey("9"),
+  { label: "×", cls: "op", insert: "*", aria: "Multiplicar" },
+  { label: "10ˣ", cls: "sci-fn", insert: "10^(", aria: "Diez elevado a" },
+  numKey("4"), numKey("5"), numKey("6"),
+  { label: "−", cls: "op", insert: "-", aria: "Restar" },
+  { label: "log", cls: "sci-fn", action: logKey },
+  numKey("1"), numKey("2"), numKey("3"),
+  { label: "+", cls: "op", insert: "+", aria: "Sumar" },
+  { label: "ln", cls: "sci-fn", action: lnKey },
+  { label: "±", cls: "plain-num", action: toggleSign, aria: "Cambiar signo" },
+  numKey("0"),
+  { label: ",", cls: "num comma", insert: ".", aria: "Coma decimal" },
+  { label: "=", cls: "equals", action: equals, aria: "Igual" }
+];
+function buildKeypad(mode){
+  keypad.innerHTML = "";
+  (mode === "sci" ? sciKeys : stdKeys).forEach(function(k){
+    var b = document.createElement("button");
+    b.className = "key" + (k.cls ? " " + k.cls : "");
+    b.textContent = k.label;
+    b.setAttribute("data-key", k.label);
+    if (k.aria) b.setAttribute("aria-label", k.aria);
+    b.addEventListener("click", function(){ k.action ? k.action() : insert(k.insert); });
+    keypad.appendChild(b);
+  });
+}
+buildKeypad("std");
+// DEG/RAD y F-E, como en la app
+degBtn.addEventListener("click", function(){ angleDeg = !angleDeg; render(); });
+feBtn.addEventListener("click", function(){ feMode = !feMode; renderHistory(); render(); });
+
+/* ===== Modo estándar / científico / fechas ===== */
+var modeStd = document.getElementById("modeStd");
+var modeSci = document.getElementById("modeSci");
+var modeDates = document.getElementById("modeDates");
+function setMode(mode){
+  calcEl.classList.toggle("sci", mode === "sci");
+  calcEl.classList.toggle("dates", mode === "dates");
+  modeStd.setAttribute("aria-pressed", String(mode === "std"));
+  modeSci.setAttribute("aria-pressed", String(mode === "sci"));
+  modeDates.setAttribute("aria-pressed", String(mode === "dates"));
+  modeDates.hidden = mode !== "dates"; // La píldora Fechas solo se ve en ese modo
+  document.querySelectorAll("[data-mode]").forEach(function(item){
+    item.setAttribute("aria-checked", String(item.getAttribute("data-mode") === mode));
+  });
+  // La cabecera y la etiqueta de la tarjeta siguen al modo elegido
+  document.querySelectorAll("[data-nav-mode]").forEach(function(item){
+    item.setAttribute("aria-pressed", String(item.getAttribute("data-nav-mode") === mode));
+  });
+  document.querySelector('[data-mode-label="std"]').textContent =
+    mode === "sci" ? "Cambiar a estándar" : "Estándar";
+  document.querySelector('[data-mode-label="sci"]').textContent =
+    mode === "sci" ? "Científica" : "Cambiar a científica";
+  buildKeypad(mode === "sci" ? "sci" : "std");
+  closePanels();
+  render();
+  if (mode === "dates") calcDates();
+}
+document.querySelectorAll("[data-nav-mode], [data-goto-mode]").forEach(function(item){
+  item.addEventListener("click", function(){
+    setMode(item.getAttribute("data-nav-mode") || item.getAttribute("data-goto-mode"));
+    document.getElementById("calc").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+});
+modeStd.addEventListener("click", function(){ setMode("std"); });
+modeSci.addEventListener("click", function(){ setMode("sci"); });
+modeDates.addEventListener("click", function(){ setMode("dates"); });
+
+/* ===== Menú desplegable y paneles de Trigonometría / Función ===== */
+var menuBtn = document.getElementById("menuBtn");
+var menuPanel = document.getElementById("menuPanel");
+var trigBtn = document.getElementById("trigBtn");
+var funcBtn = document.getElementById("funcBtn");
+var trigPanel = document.getElementById("trigPanel");
+var funcPanel = document.getElementById("funcPanel");
+// Cierra todos los desplegables
+var drawerScrim = document.getElementById("drawerScrim");
+function closePanels(){
+  menuPanel.classList.remove("open");
+  drawerScrim.classList.remove("on");
+  trigPanel.classList.remove("open");
+  funcPanel.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  trigBtn.setAttribute("aria-expanded", "false");
+  funcBtn.setAttribute("aria-expanded", "false");
+}
+// Abre un desplegable y cierra los demás
+function togglePanel(panel, btn){
+  var willOpen = !panel.classList.contains("open");
+  closePanels();
+  if (willOpen){
+    panel.classList.add("open");
+    if (panel === menuPanel) drawerScrim.classList.add("on");
+    btn.setAttribute("aria-expanded", "true");
+  }
+}
+menuBtn.addEventListener("click", function(ev){ ev.stopPropagation(); togglePanel(menuPanel, menuBtn); });
+document.getElementById("menuClose").addEventListener("click", closePanels);
+drawerScrim.addEventListener("click", closePanels);
+document.getElementById("menuHistory").addEventListener("click", function(){
+  closePanels();
+  toggleHistory(true);
+});
+trigBtn.addEventListener("click", function(ev){ ev.stopPropagation(); togglePanel(trigPanel, trigBtn); });
+funcBtn.addEventListener("click", function(ev){ ev.stopPropagation(); togglePanel(funcPanel, funcBtn); });
+// Al tocar fuera, se cierran
+document.addEventListener("click", function(ev){
+  if (!menuPanel.contains(ev.target) && !trigPanel.contains(ev.target) && !funcPanel.contains(ev.target)) closePanels();
+});
+// Elegir calculadora desde el menú
+document.querySelectorAll("[data-mode]").forEach(function(item){
+  item.addEventListener("click", function(){ setMode(item.getAttribute("data-mode")); });
+});
+// Trigonometría: sin, cos y tan (con 2nd, sus inversas)
+document.querySelectorAll("[data-trig]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    insert((inverse ? "a" : "") + btn.getAttribute("data-trig") + "(");
+    closePanels();
+  });
+});
+// Función: log, ln, |x|, 10ˣ, n!, √x, exp y mod, como en la app
+var funcActions = {
+  log: logKey, ln: lnKey, sqrt: sqrtKey, exp: expKey,
+  abs: function(){ insert("abs("); },
+  pow10: function(){ insert("10^("); },
+  fact: function(){ insert("!"); },
+  mod: function(){ insert("mod"); }
+};
+document.querySelectorAll("[data-func]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    funcActions[btn.getAttribute("data-func")]();
+    closePanels();
+  });
+});
+
+/* ===== Calculadora de fechas ===== */
+var dateMode = "diff";   // "diff" = diferencia, "add" = sumar o restar
+var dateSign = 1;        // 1 = sumar, -1 = restar
+var dateResult = document.getElementById("dateResult");
+// Fecha de hoy en formato del campo de fecha (aaaa-mm-dd)
+function todayISO(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+["dateFrom", "dateTo", "dateBase"].forEach(function(id){
+  document.getElementById(id).value = todayISO();
+});
+// Lee una fecha sin que la zona horaria la mueva de día
+function readDate(id){
+  var v = document.getElementById(id).value;
+  if (!v) return null;
+  var p = v.split("-");
+  return new Date(+p[0], +p[1] - 1, +p[2]);
+}
+function fmtDate(d){
+  return d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+function plural(n, one, many){ return n + " " + (n === 1 ? one : many); }
+
+function calcDates(){
+  if (dateMode === "diff"){
+    var from = readDate("dateFrom"), to = readDate("dateTo");
+    if (!from || !to){ dateResult.textContent = ""; return; }
+    // Días totales entre ambas fechas
+    var totalDays = Math.round((to - from) / 86400000);
+    // Desglose en años, meses y días
+    var a = totalDays < 0 ? to : from, b = totalDays < 0 ? from : to;
+    var years = b.getFullYear() - a.getFullYear();
+    var months = b.getMonth() - a.getMonth();
+    var days = b.getDate() - a.getDate();
+    if (days < 0){ months--; days += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+    if (months < 0){ years--; months += 12; }
+    var parts = [];
+    if (years) parts.push(plural(years, "año", "años"));
+    if (months) parts.push(plural(months, "mes", "meses"));
+    if (days || parts.length === 0) parts.push(plural(days, "día", "días"));
+    dateResult.innerHTML = "";
+    var big = document.createElement("span"); big.className = "big";
+    big.textContent = parts.join(", ");
+    var small = document.createElement("span");
+    small.textContent = plural(Math.abs(totalDays), "día en total", "días en total") +
+      " · " + plural(Math.floor(Math.abs(totalDays) / 7), "semana", "semanas") +
+      (totalDays < 0 ? " (la segunda fecha es anterior)" : "");
+    dateResult.appendChild(big); dateResult.appendChild(small);
+  } else {
+    var base = readDate("dateBase");
+    var amount = parseInt(document.getElementById("dateAmount").value, 10);
+    if (!base || isNaN(amount)){ dateResult.textContent = ""; return; }
+    var unit = document.getElementById("dateUnit").value;
+    var out = new Date(base);
+    var n = amount * dateSign;
+    if (unit === "days") out.setDate(out.getDate() + n);
+    if (unit === "weeks") out.setDate(out.getDate() + n * 7);
+    if (unit === "months") out.setMonth(out.getMonth() + n);
+    if (unit === "years") out.setFullYear(out.getFullYear() + n);
+    dateResult.innerHTML = "";
+    var big2 = document.createElement("span"); big2.className = "big";
+    big2.textContent = fmtDate(out);
+    dateResult.appendChild(big2);
+  }
+}
+// Botones de tipo de cálculo y de sumar/restar
+function setDateMode(m){
+  dateMode = m;
+  document.getElementById("dateDiffBtn").setAttribute("aria-pressed", String(m === "diff"));
+  document.getElementById("dateAddBtn").setAttribute("aria-pressed", String(m === "add"));
+  document.getElementById("dateDiffBox").hidden = m !== "diff";
+  document.getElementById("dateAddBox").hidden = m !== "add";
+  calcDates();
+}
+document.getElementById("dateDiffBtn").addEventListener("click", function(){ setDateMode("diff"); });
+document.getElementById("dateAddBtn").addEventListener("click", function(){ setDateMode("add"); });
+document.getElementById("datePlusBtn").addEventListener("click", function(){
+  dateSign = 1;
+  this.setAttribute("aria-pressed", "true");
+  document.getElementById("dateMinusBtn").setAttribute("aria-pressed", "false");
+  calcDates();
+});
+document.getElementById("dateMinusBtn").addEventListener("click", function(){
+  dateSign = -1;
+  this.setAttribute("aria-pressed", "true");
+  document.getElementById("datePlusBtn").setAttribute("aria-pressed", "false");
+  calcDates();
+});
+// Recalcular al cambiar cualquier campo
+["dateFrom", "dateTo", "dateBase", "dateAmount", "dateUnit"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", calcDates);
+  document.getElementById(id).addEventListener("change", calcDates);
+});
+
+/* ===== Tema: sistema, claro u oscuro ===== */
+document.querySelectorAll("[data-theme-btn]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var theme = btn.getAttribute("data-theme-btn");
+    if (theme === "system") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+  });
+});
+
+/* ===== Teclado físico ===== */
+document.addEventListener("keydown", function(ev){
+  // Si se está escribiendo en un campo de fechas, no tocar la calculadora
+  if (/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) return;
+  if (ev.metaKey || ev.ctrlKey || ev.altKey){
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z"){ ev.preventDefault(); undo(); }
+    return;
+  }
+  var k = ev.key;
+  if (/^[0-9]$/.test(k)) insert(k);
+  else if (k === "." || k === ",") insert(".");
+  else if (k === "+" || k === "-" || k === "*" || k === "/" || k === "^" || k === "%" || k === "(" || k === ")" || k === "!") insert(k);
+  else if (k === "Enter" || k === "="){ ev.preventDefault(); equals(); }
+  else if (k === "Backspace"){ ev.preventDefault(); backspace(); }
+  else if (k === "Escape"){
+    if (menuPanel.classList.contains("open") || trigPanel.classList.contains("open") || funcPanel.classList.contains("open")) closePanels();
+    else clearAll();
+  }
+  else return;
+});
+
+/* ===== Primera pintura ===== */
+render();
+</script>
+</body>
+</html>
