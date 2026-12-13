@@ -60,15 +60,15 @@
 
   /* Distribución de página web (referencia calculadora.org): cabecera fina,
      titular grande y la calculadora en columnas con aire alrededor */
-  .wrap{max-width:1240px; margin:0 auto; padding:0 32px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 40px}
   .site-head{border-bottom:1px solid var(--border)}
-  .site-head .wrap{display:flex; align-items:center; gap:16px; min-height:68px}
-  .wordmark{font-size:1.22rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+  .site-head .wrap{display:flex; align-items:center; gap:16px; min-height:60px}
+  .wordmark{font-size:1.1rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
     color:inherit; text-decoration:none; display:inline-flex; align-items:center}
   .wordmark .wordmark-text span{color:var(--blue-text)}
   .wordmark:hover .wordmark-text span{text-decoration:underline; text-underline-offset:3px}
   /* Logo dark de Emilio: oculto en claro, donde sigue el texto */
-  .wordmark-logo{display:none; height:52px; width:auto}
+  .wordmark-logo{display:none; height:46px; width:auto}
   /* En oscuro (del sistema o forzado) el logo reemplaza al texto */
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]) .wordmark-text{display:none}
@@ -82,71 +82,87 @@
   }
   .site-nav button:hover{color:var(--blue-text)}
   .site-nav button[aria-pressed="true"]{background:var(--blue); color:#fff; font-weight:700}
-  .app{padding-bottom:56px}
-  .hero{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:32px; padding:52px 0 36px}
+  .app{padding-bottom:44px}
+  .hero{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:28px; padding:36px 0 28px}
   .hero .kicker{font-size:.8rem; font-weight:800; letter-spacing:.14em; color:var(--muted); margin:0 0 14px}
-  .hero h1{margin:0; font-size:clamp(2.4rem,4.6vw,3.7rem); line-height:1.08; letter-spacing:-.03em; font-weight:800}
-  .hero h1 .soft{display:block; font-weight:500; color:var(--muted)}
+  .hero h1{margin:0; font-size:clamp(1.3rem,4.2vw,2.75rem); line-height:1.12; letter-spacing:-.03em; font-weight:800; white-space:nowrap}
+  .hero h1 .soft{font-weight:500; color:var(--muted)}
   .hero h1 .dot{color:var(--blue-text)}
-  .hero .sub{margin:20px 0 0; font-size:1.08rem; line-height:1.55; color:var(--muted); max-width:34em}
+  .hero .sub{margin:14px 0 0; font-size:1rem; line-height:1.55; color:var(--muted)}
   /* Botón «Usar la aplicación» en azul MiCs y, a su costado y del mismo
      alto, el icono de Google Play que enlaza directo a la tienda */
-  .install-row{display:flex; gap:10px; margin-top:26px; align-items:stretch}
+  .install-row{display:flex; gap:10px; margin-top:20px; align-items:stretch}
   .use-app-btn{
-    height:52px; padding:0 22px; border-radius:14px; background:var(--blue); color:#fff;
-    font-size:1rem; font-weight:700; display:flex; align-items:center; gap:9px;
+    height:46px; padding:0 20px; border-radius:13px; background:var(--blue); color:#fff;
+    font-size:.95rem; font-weight:700; display:flex; align-items:center; gap:9px;
     text-decoration:none;
   }
   .use-app-btn:hover{background:var(--blue-dark)}
   .play-btn{
-    width:52px; height:52px; flex:none; border-radius:14px; background:var(--panel);
+    width:46px; height:46px; flex:none; border-radius:13px; background:var(--panel);
     border:1px solid var(--border); display:grid; place-items:center;
   }
   .play-btn:hover{border-color:var(--blue-text)}
-  .play-btn svg{width:26px; height:26px}
+  .play-btn svg{width:23px; height:23px}
   .install-note{margin:10px 0 0; color:var(--muted); font-size:.86rem}
-  .hero-note{align-self:end; justify-self:end; max-width:320px; border-left:1px solid var(--border); padding-left:22px;
-    display:flex; gap:12px; color:var(--muted); font-size:.95rem; line-height:1.5}
+  .hero-note{align-self:end; justify-self:end; max-width:300px; border-left:1px solid var(--border); padding-left:22px;
+    display:flex; gap:12px; color:var(--muted); font-size:.9rem; line-height:1.5}
   .hero-note svg{width:20px; height:20px; flex:none; color:var(--blue-text); margin-top:2px}
   .hero-note strong{color:var(--text); display:block}
   /* Tres columnas: calculadora, historial y tarjetas laterales */
-  .layout{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,.95fr) minmax(0,1.05fr);
-    gap:18px; align-items:stretch}
-  .rail{display:flex; flex-direction:column; gap:18px}
-  .rail-label{font-size:.92rem; font-weight:700; margin:2px 0 -6px}
+  .layout{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.92fr) minmax(0,1fr);
+    gap:16px; align-items:stretch}
+  .rail{display:flex; flex-direction:column; gap:14px}
+  .rail-label{font-size:.88rem; font-weight:700; margin:2px 0 -4px; white-space:nowrap}
   .rail-card{
-    text-align:left; width:100%; border-radius:24px; padding:22px; display:flex; gap:14px;
-    align-items:flex-start; background:var(--blue-soft); color:var(--text);
+    text-align:left; width:100%; border-radius:20px; padding:18px; display:flex; gap:12px;
+    align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--text);
   }
   .rail-card:hover{filter:brightness(.985)}
   .rail-card .rc-icon{
-    width:44px; height:44px; flex:none; border-radius:14px; display:grid; place-items:center;
-    background:var(--panel); color:var(--blue-text);
+    width:40px; height:40px; flex:none; border-radius:12px; display:grid; place-items:center;
+    background:var(--blue-soft); color:var(--blue-text);
   }
-  .rail-card .rc-icon svg{width:22px; height:22px}
-  .rail-card h3{margin:2px 0 4px; font-size:1.05rem; font-weight:800}
-  .rail-card p{margin:0; color:var(--muted); font-size:.92rem; line-height:1.5}
+  .rail-card .rc-icon svg{width:20px; height:20px}
+  .rail-card h3{margin:2px 0 4px; font-size:.98rem; font-weight:800; white-space:nowrap}
+  .rail-card p{margin:0; color:var(--muted); font-size:.88rem; line-height:1.5}
   .rail-card>span:nth-child(2){min-width:0}
   .rail-card .rc-arrow{margin-left:auto; font-size:1.15rem; color:var(--muted); flex:none}
-  .rail-card.dark{background:#0a1e4a; color:#fff; flex-direction:column; gap:10px; padding:26px}
-  .rail-card.dark .rc-kicker{font-size:.75rem; font-weight:800; letter-spacing:.14em; color:#8fb0ff}
-  .rail-card.dark h3{font-size:1.55rem; line-height:1.2; letter-spacing:-.02em}
-  .rail-card.dark p{color:#c3d4f5}
+  .rail-card.dark{background:var(--panel); color:var(--text); flex-direction:column; gap:9px; padding:20px}
+  .rail-card.dark .rc-kicker{font-size:.72rem; font-weight:800; letter-spacing:.14em; color:var(--blue-text); white-space:nowrap}
+  .rail-card.dark h3{font-size:1.3rem; line-height:1.2; letter-spacing:-.02em; white-space:nowrap}
+  .rail-card.dark p{color:var(--muted)}
   .rail-card.dark .rc-go{
-    margin-top:8px; width:46px; height:46px; border-radius:999px; background:var(--blue);
+    margin-top:6px; width:40px; height:40px; border-radius:999px; background:var(--blue);
     color:#fff; display:grid; place-items:center; font-size:1.2rem;
   }
   .rail-card.plain{background:var(--panel); border:1px solid var(--border)}
+  /* En oscuro las cartillas vuelven a sus azules de siempre */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .rail-card{background:var(--blue-soft); border-color:transparent}
+    :root:not([data-theme="light"]) .rail-card .rc-icon{background:var(--panel)}
+    :root:not([data-theme="light"]) .rail-card.dark{background:#0a1e4a; color:#fff}
+    :root:not([data-theme="light"]) .rail-card.dark .rc-kicker{color:#8fb0ff}
+    :root:not([data-theme="light"]) .rail-card.dark p{color:#c3d4f5}
+    :root:not([data-theme="light"]) .rail-card.plain{background:var(--panel); border-color:var(--border)}
+  }
+  :root[data-theme="dark"] .rail-card{background:var(--blue-soft); border-color:transparent}
+  :root[data-theme="dark"] .rail-card .rc-icon{background:var(--panel)}
+  :root[data-theme="dark"] .rail-card.dark{background:#0a1e4a; color:#fff}
+  :root[data-theme="dark"] .rail-card.dark .rc-kicker{color:#8fb0ff}
+  :root[data-theme="dark"] .rail-card.dark p{color:#c3d4f5}
+  :root[data-theme="dark"] .rail-card.plain{background:var(--panel); border-color:var(--border)}
   /* Franja breve de uso y pie, como el contenido bajo la calculadora */
-  .usage{display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:56px;
-    border-top:1px solid var(--border); padding-top:34px}
-  .usage h3{margin:0 0 8px; font-size:1.02rem; font-weight:800}
-  .usage p{margin:0; color:var(--muted); line-height:1.6; font-size:.95rem}
-  .site-foot{border-top:1px solid var(--border); margin-top:48px; padding:22px 0 8px;
+  .usage{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px;
+    border-top:1px solid var(--border); padding-top:26px}
+  .usage h3{margin:0 0 8px; font-size:.98rem; font-weight:800; white-space:nowrap}
+  .usage p{margin:0; color:var(--muted); line-height:1.6; font-size:.9rem}
+  .site-foot{border-top:1px solid var(--border); margin-top:36px; padding:20px 0 8px;
     display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
     color:var(--muted); font-size:.88rem; font-weight:600}
   .site-foot a{color:inherit; text-decoration:none}
   .site-foot a:hover{color:var(--blue-text); text-decoration:underline; text-underline-offset:3px}
+  .site-foot .foot-download{color:var(--blue-text); font-weight:700}
 
   /* La calculadora, idéntica a la app móvil: fondo propio, sin tarjeta
      blanca ni pantalla enmarcada, teclas casi cuadradas de radio 6 y
@@ -217,17 +233,17 @@
        extra va a la pantalla y las teclas quedan pegadas abajo,
        sin hueco vacío tras la última fila */
     flex:1;
-    min-height:150px; padding:0 10px;
+    min-height:108px; padding:0 10px;
     display:flex; flex-direction:column; justify-content:center; align-items:flex-end;
     overflow:hidden;
   }
-  .calc.sci .display{min-height:128px}
-  .last-line{color:var(--calc-expr); font-size:18px; text-align:right; word-break:break-all; min-height:1.35em}
+  .calc.sci .display{min-height:96px}
+  .last-line{color:var(--calc-expr); font-size:16px; text-align:right; word-break:break-all; min-height:1.35em}
   .expr{
-    font-size:58px; font-weight:700; line-height:1.15; text-align:right;
+    font-size:46px; font-weight:700; line-height:1.15; text-align:right;
     word-break:break-all; max-width:100%;
   }
-  .expr.long{font-size:40px} .expr.xlong{font-size:28px}
+  .expr.long{font-size:32px} .expr.xlong{font-size:24px}
   .preview{font-size:14px; color:var(--danger); text-align:right}
   .preview:empty{display:none}
 
@@ -262,34 +278,34 @@
   .tool-panel button:hover{background:var(--calc-selected)}
 
   /* Teclado: 4 columnas en Estándar y 5 en Científica, como la app */
-  .keypad{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; grid-auto-rows:72px}
-  .calc.sci .keypad{grid-template-columns:repeat(5,1fr); grid-auto-rows:58px}
+  .keypad{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; grid-auto-rows:60px}
+  .calc.sci .keypad{grid-template-columns:repeat(5,1fr); grid-auto-rows:50px}
 
   /* Teclas de la app: radio 6, planas, peso normal */
   .key{
     border-radius:6px; background:var(--calc-operator); color:var(--calc-text);
-    font-size:21px; font-weight:400; display:grid; place-items:center; user-select:none;
+    font-size:19px; font-weight:400; display:grid; place-items:center; user-select:none;
     transition:background .1s ease;
   }
-  .key.num{background:var(--calc-number); font-size:30px}
+  .key.num{background:var(--calc-number); font-size:26px}
   .key.plain-num{background:var(--calc-number)}
-  .key.op{font-size:27px}
-  .key.equals{background:var(--blue); color:var(--calc-equals-text); font-size:27px}
+  .key.op{font-size:24px}
+  .key.equals{background:var(--blue); color:var(--calc-equals-text); font-size:24px}
   .key:active, .key.selected{background:var(--calc-selected)}
   .key.equals:active{background:var(--blue-dark)}
-  .calc.sci .key{font-size:20px}
-  .calc.sci .key.num{font-size:28px}
-  .calc.sci .key.sci-fn{font-size:19px}
-  .calc.sci .key.op, .calc.sci .key.equals{font-size:20px}
-  .calc.sci .key.comma{font-size:20px}
+  .calc.sci .key{font-size:18px}
+  .calc.sci .key.num{font-size:24px}
+  .calc.sci .key.sci-fn{font-size:17px}
+  .calc.sci .key.op, .calc.sci .key.equals{font-size:18px}
+  .calc.sci .key.comma{font-size:18px}
 
   /* Historial: columna lateral en pantallas grandes */
   .history{
     display:flex; flex-direction:column;
-    background:var(--panel); border:1px solid var(--border); border-radius:26px;
-    box-shadow:var(--shadow); padding:22px; gap:10px; min-height:0;
+    background:var(--panel); border:1px solid var(--border); border-radius:22px;
+    box-shadow:var(--shadow); padding:18px; gap:10px; min-height:0;
   }
-  .history h2{margin:0; font-size:1.05rem; font-weight:800}
+  .history h2{margin:0; font-size:1rem; font-weight:800}
   .history-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
   .history-clear{font-size:.82rem; font-weight:700; color:var(--muted); padding:8px 10px; border-radius:999px}
   .history-clear:hover{color:var(--danger); background:var(--danger-soft)}
@@ -302,7 +318,7 @@
   .history-item .h-expr{color:var(--muted); font-size:.92rem; word-break:break-all}
   .history-item .h-result{font-weight:800; font-size:1.25rem; word-break:break-all}
   .history-empty{color:var(--muted); font-size:.92rem; line-height:1.55; margin:auto 6px; text-align:center}
-  .history-empty strong{display:block; color:var(--text); font-size:1.25rem; font-weight:700; margin-bottom:10px}
+  .history-empty strong{display:block; color:var(--text); font-size:1.08rem; font-weight:700; margin-bottom:10px; white-space:nowrap}
 
   /* Fondo oscuro del historial en móvil */
   .backdrop{display:none}
@@ -330,22 +346,23 @@
 
   /* Móvil: científica encima del teclado, historial como panel deslizante */
   @media (max-width:759px){
-    .wrap{padding:0 16px}
+    .wrap{padding:0 20px}
     .site-head .wrap{min-height:58px; gap:8px}
     .wordmark{font-size:.95rem}
     .wordmark-logo{height:44px}
     .site-nav button{padding:6px 9px; font-size:.8rem}
-    .hero{grid-template-columns:1fr; padding:30px 0 24px; gap:20px}
+    .hero{grid-template-columns:1fr; padding:26px 0 20px; gap:18px}
+    .hero h1{font-size:clamp(1.3rem,6.6vw,2rem)}
     .hero-note{justify-self:start}
     .layout{grid-template-columns:1fr}
     .usage{grid-template-columns:1fr; gap:20px; margin-top:40px}
     .app{padding-bottom:36px}
-    .keypad{grid-auto-rows:64px}
-    .calc.sci .keypad{grid-auto-rows:54px}
+    .keypad{grid-auto-rows:58px}
+    .calc.sci .keypad{grid-auto-rows:50px}
     .tool-panel.func{left:0}
-    .display{min-height:132px}
-    .calc.sci .display{min-height:112px}
-    .expr{font-size:48px}
+    .display{min-height:104px}
+    .calc.sci .display{min-height:92px}
+    .expr{font-size:42px}
     .expr.long{font-size:34px} .expr.xlong{font-size:24px}
     .last-line{font-size:16px}
     .history{
@@ -363,7 +380,7 @@
 
   /* Pantallas medianas: el historial se desliza por encima */
   @media (min-width:760px) and (max-width:1080px){
-    .layout{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+    .layout{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
   }
   @media (max-width:1080px){
     .history{
@@ -429,7 +446,7 @@
   <section class="hero">
     <div>
       <p class="kicker">ESTÁNDAR · CIENTÍFICA · FECHAS</p>
-      <h1>Sencilla, rápida<span class="soft">y clara<span class="dot">.</span></span></h1>
+      <h1>Sencilla, rápida <span class="soft">y clara<span class="dot">.</span></span></h1>
       <p class="sub">Estándar, científica y fechas en una sola página. Abre, calcula y sigue con lo tuyo.</p>
       <!-- Usar la aplicación: el botón azul y el icono de Play, al
            costado y del mismo alto, llevan a instalar la app Android
@@ -580,7 +597,7 @@
     </button>
     <button class="rail-card dark" data-goto-mode="dates">
       <span class="rc-kicker">PARA TUS PLANES</span>
-      <h3>Tus fechas,<br>claras.</h3>
+      <h3>Tus fechas, claras.</h3>
       <p>Días entre dos fechas, o suma y resta días, semanas, meses y años.</p>
       <span class="rc-go">→</span>
     </button>
@@ -600,7 +617,7 @@
     <div><h3>Historial a mano</h3><p>Cada cálculo queda guardado en la columna de historial. Tócalo para reutilizar su resultado.</p></div>
   </section>
   <footer class="site-foot">
-    <span>Calculadora MiCs</span>
+    <a class="foot-download" href="https://play.google.com/apps/testing/com.milliocreations.micscalculator" target="_blank" rel="noopener">Descargar App Móvil</a>
     <a href="https://www.milliocreations.com/" aria-label="Millio Creations, página principal">by Millio Creations · MiCs</a>
   </footer>
 </main>
