@@ -28,9 +28,12 @@
     --calc-bg:#edf3ff; --calc-surface:#f9f9f9; --calc-text:#17181a; --calc-secondary:#555b66;
     --calc-number:#f9f9f9; --calc-operator:#dbe8ff; --calc-selected:#c7d9fb; --calc-border:#d4e0f5;
     --calc-expr:#969696; --calc-equals-text:#fff;
-    /* La página con la misma paleta: fondo de la app, cartillas con
-       su superficie, su texto, su secundario y sus bordes */
-    --bg:var(--calc-bg); --panel:var(--calc-surface); --hover:var(--calc-operator);
+    /* La página con la misma paleta: fondo de la app y cartillas en
+       el celeste claro del fondo de la calculadora (la zona de la
+       pantalla, --calc-bg), no en el de las teclas de operador ni
+       en el crema de la superficie; su texto, su secundario y bordes */
+    --bg:var(--calc-bg); --panel:var(--calc-bg); --panel-accent:var(--calc-bg);
+    --hover:var(--calc-selected);
     --text:var(--calc-text); --muted:var(--calc-secondary); --border:var(--calc-border);
   }
   /* MiCs Dark cuando el sistema está en oscuro y no se fuerza claro */
@@ -41,7 +44,8 @@
       --calc-bg:#020c24; --calc-surface:#06132f; --calc-text:#f9f9f9; --calc-secondary:#c6d0e5;
       --calc-number:#03194d; --calc-operator:#06132f; --calc-selected:#0a245c; --calc-border:#18305d;
       --calc-equals-text:#020c24;
-      --hover:var(--calc-number);
+      --panel:var(--calc-operator);
+      --panel-accent:var(--calc-number); --hover:var(--calc-number);
     }
   }
   /* MiCs Dark forzado desde el selector de tema */
@@ -51,7 +55,8 @@
     --calc-bg:#020c24; --calc-surface:#06132f; --calc-text:#f9f9f9; --calc-secondary:#c6d0e5;
     --calc-number:#03194d; --calc-operator:#06132f; --calc-selected:#0a245c; --calc-border:#18305d;
     --calc-equals-text:#020c24;
-    --hover:var(--calc-number);
+    --panel:var(--calc-operator);
+    --panel-accent:var(--calc-number); --hover:var(--calc-number);
   }
 
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
@@ -147,7 +152,7 @@
   .rail-card p{margin:0; color:var(--muted); font-size:.82rem; line-height:1.45}
   .rail-card>span:nth-child(2){min-width:0}
   .rail-card .rc-arrow{margin-left:auto; font-size:1rem; color:var(--muted); flex:none}
-  .rail-card.dark{background:var(--calc-number); color:var(--text); flex-direction:column; gap:5px; padding:13px 14px}
+  .rail-card.dark{background:var(--panel-accent); color:var(--text); flex-direction:column; gap:5px; padding:13px 14px}
   .rail-card.dark .rc-kicker{font-size:.68rem; font-weight:700; letter-spacing:.12em; color:var(--blue-text)}
   .rail-card.dark h3{font-size:.9rem; font-weight:700}
   .rail-card.dark p{color:var(--muted)}
