@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<!-- La barra del navegador también lleva el fondo de la paleta -->
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf3ff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020c24" />
 <link rel="icon" href="data:," />
 <title>Calculadora MiCs</title>
 <!-- Fuente de la casa: Plus Jakarta Sans -->
@@ -11,40 +14,44 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-  /* Paleta clara (la de Millio Library) + azul MiCs */
+  /* Una sola paleta para toda la página: la exacta de la app móvil
+     (createPalette en MainActivity.kt). Como en PomoLab, el tema tiñe
+     la página entera, no solo la calculadora, y se adapta a claro u
+     oscuro igual que la app. Los colores de página son alias de los
+     de la calculadora: ni un tono nuevo fuera de la paleta. */
   :root{
     color-scheme: light dark;
-    --bg:#fdfdfd; --panel:#f4f5f7; --panel-2:#f4f5f7; --key:#f4f5f7; --key-hover:#e9ebef; --display:#f4f5f7;
-    --text:#202124; --muted:#666b73; --border:#e2e4e8;
-    --blue:#0051ff; --blue-dark:#0040cc; --blue-soft:#f4f5f7; --blue-text:#0051ff;
-    --danger:#d92d20; --danger-soft:#fdecea;
-    --shadow:0 18px 44px rgba(23,24,27,.16), 0 3px 12px rgba(23,24,27,.08);
-    /* Paleta exacta de la app móvil (createPalette en MainActivity.kt) */
+    --blue:#0051ff; --blue-text:#0051ff;
+    --danger:#d92d20;
+    --shadow:0 18px 44px rgba(2,12,36,.16), 0 3px 12px rgba(2,12,36,.10);
+    /* MiCs Light, tal cual la app */
     --calc-bg:#edf3ff; --calc-surface:#f9f9f9; --calc-text:#17181a; --calc-secondary:#555b66;
     --calc-number:#f9f9f9; --calc-operator:#dbe8ff; --calc-selected:#c7d9fb; --calc-border:#d4e0f5;
     --calc-expr:#969696; --calc-equals-text:#fff;
+    /* La página con la misma paleta: fondo de la app, cartillas con
+       su superficie, su texto, su secundario y sus bordes */
+    --bg:var(--calc-bg); --panel:var(--calc-surface); --hover:var(--calc-operator);
+    --text:var(--calc-text); --muted:var(--calc-secondary); --border:var(--calc-border);
   }
-  /* Paleta oscura cuando el sistema está en oscuro y no se fuerza claro */
+  /* MiCs Dark cuando el sistema está en oscuro y no se fuerza claro */
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#17181b; --panel:#24262b; --panel-2:#24262b; --key:#24262b; --key-hover:#2e3036; --display:#16294f;
-      --text:#f4f5f7; --muted:#b9bdc6; --border:#3a3d44;
-      --blue-soft:#24262b; --blue-text:#8fb0ff; --danger:#ff8a7a; --danger-soft:#3a1f1c;
+      --danger:#ff8a7a;
       --shadow:0 24px 60px rgba(0,0,0,.5), 0 4px 16px rgba(0,0,0,.4);
       --calc-bg:#020c24; --calc-surface:#06132f; --calc-text:#f9f9f9; --calc-secondary:#c6d0e5;
       --calc-number:#03194d; --calc-operator:#06132f; --calc-selected:#0a245c; --calc-border:#18305d;
       --calc-equals-text:#020c24;
+      --hover:var(--calc-number);
     }
   }
-  /* Paleta oscura forzada desde el selector de tema */
+  /* MiCs Dark forzado desde el selector de tema */
   :root[data-theme="dark"]{
-    --bg:#17181b; --panel:#24262b; --panel-2:#24262b; --key:#24262b; --key-hover:#2e3036; --display:#16294f;
-    --text:#f4f5f7; --muted:#b9bdc6; --border:#3a3d44;
-    --blue-soft:#24262b; --blue-text:#8fb0ff; --danger:#ff8a7a; --danger-soft:#3a1f1c;
+    --danger:#ff8a7a;
     --shadow:0 24px 60px rgba(0,0,0,.5), 0 4px 16px rgba(0,0,0,.4);
     --calc-bg:#020c24; --calc-surface:#06132f; --calc-text:#f9f9f9; --calc-secondary:#c6d0e5;
     --calc-number:#03194d; --calc-operator:#06132f; --calc-selected:#0a245c; --calc-border:#18305d;
     --calc-equals-text:#020c24;
+    --hover:var(--calc-number);
   }
 
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
@@ -52,16 +59,20 @@
   body{
     margin:0; font-family:"Plus Jakarta Sans",system-ui,sans-serif;
     background:var(--bg); color:var(--text);
+    transition:background-color .25s ease, color .25s ease;
     /* Deja hueco para la barra inferior del móvil */
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
+  ::selection{background:var(--calc-selected); color:var(--calc-text)}
   button{font:inherit; cursor:pointer; border:0; background:none; color:inherit; min-height:2.25rem}
   button:focus-visible, a:focus-visible{outline:3px solid var(--blue); outline-offset:2px}
 
   /* Distribución de página web (referencia calculadora.org): cabecera fina,
      titular grande y la calculadora en columnas con aire alrededor */
   .wrap{max-width:1120px; margin:0 auto; padding:0 40px}
-  .site-head{border-bottom:1px solid var(--border)}
+  /* Cabecera con el mismo fondo que la página, como la barra de PomoLab */
+  .site-head{background:var(--bg); border-bottom:1px solid var(--border);
+    transition:background-color .25s ease, border-color .25s ease}
   .site-head .wrap{display:flex; align-items:center; gap:16px; min-height:60px}
   .wordmark{font-size:1.1rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
     color:inherit; text-decoration:none; display:inline-flex; align-items:center}
@@ -79,7 +90,7 @@
     padding:9px 18px; border-radius:999px; font-size:.95rem; font-weight:600; color:var(--muted);
   }
   .site-nav button:hover{color:var(--blue-text)}
-  .site-nav button[aria-pressed="true"]{background:var(--panel); color:var(--text); font-weight:700}
+  .site-nav button[aria-pressed="true"]{background:var(--calc-selected); color:var(--text); font-weight:700}
   /* Selector de tema con iconos, como en Millio Library: claro, oscuro, sistema */
   .theme-switch{display:flex; gap:2px; padding:3px; border:1px solid var(--border);
     border-radius:999px; background:var(--panel); flex:none}
@@ -87,8 +98,8 @@
     display:grid; place-items:center; color:var(--muted)}
   .theme-switch button svg{width:17px; height:17px}
   .theme-switch button:hover{color:var(--text)}
-  .theme-switch button[aria-pressed="true"]{background:var(--bg); color:var(--blue-text);
-    box-shadow:0 1px 4px rgba(23,24,27,.14)}
+  .theme-switch button[aria-pressed="true"]{background:var(--calc-selected); color:var(--text);
+    box-shadow:0 1px 4px rgba(2,12,36,.18)}
   .app{padding-bottom:44px}
   .hero{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:28px; padding:28px 0 22px}
   .hero .kicker{font-size:.8rem; font-weight:800; letter-spacing:.14em; color:var(--muted); margin:0 0 14px}
@@ -104,12 +115,12 @@
     font-size:.95rem; font-weight:700; display:flex; align-items:center; gap:9px;
     text-decoration:none;
   }
-  .use-app-btn:hover{background:var(--blue-dark)}
+  .use-app-btn:hover{background:var(--calc-selected); color:var(--calc-text)}
   .play-btn{
     width:46px; height:46px; flex:none; border-radius:13px; background:var(--panel);
     border:1px solid var(--border); display:grid; place-items:center;
   }
-  .play-btn:hover{border-color:var(--blue-text)}
+  .play-btn:hover{background:var(--hover); border-color:var(--blue-text)}
   .play-btn svg{width:23px; height:23px}
   .install-note{margin:10px 0 0; color:var(--muted); font-size:.86rem}
   .hero-note{align-self:end; justify-self:end; max-width:300px; border-left:1px solid var(--border); padding-left:22px;
@@ -124,22 +135,23 @@
   .rail-card{
     text-align:left; width:100%; border-radius:14px; padding:13px 14px; display:flex; gap:10px;
     align-items:flex-start; background:var(--panel); border:1px solid var(--border); color:var(--text);
+    transition:background-color .25s ease, color .25s ease, border-color .25s ease;
   }
-  .rail-card:hover{filter:brightness(.985)}
+  .rail-card:hover{background:var(--hover)}
   .rail-card .rc-icon{
     width:32px; height:32px; flex:none; border-radius:9px; display:grid; place-items:center;
-    background:var(--bg); color:var(--muted); border:1px solid var(--border);
+    background:var(--bg); color:var(--blue-text); border:1px solid var(--border);
   }
   .rail-card .rc-icon svg{width:16px; height:16px}
   .rail-card h3{margin:1px 0 3px; font-size:.9rem; font-weight:700}
   .rail-card p{margin:0; color:var(--muted); font-size:.82rem; line-height:1.45}
   .rail-card>span:nth-child(2){min-width:0}
   .rail-card .rc-arrow{margin-left:auto; font-size:1rem; color:var(--muted); flex:none}
-  .rail-card.dark{background:var(--panel); color:var(--text); flex-direction:column; gap:5px; padding:13px 14px}
-  .rail-card.dark .rc-kicker{font-size:.68rem; font-weight:700; letter-spacing:.12em; color:var(--muted)}
+  .rail-card.dark{background:var(--calc-number); color:var(--text); flex-direction:column; gap:5px; padding:13px 14px}
+  .rail-card.dark .rc-kicker{font-size:.68rem; font-weight:700; letter-spacing:.12em; color:var(--blue-text)}
   .rail-card.dark h3{font-size:.9rem; font-weight:700}
   .rail-card.dark p{color:var(--muted)}
-  .rail-card.dark .rc-go{color:var(--muted); font-size:1rem; line-height:1}
+  .rail-card.dark .rc-go{color:var(--blue-text); font-size:1rem; line-height:1}
   .rail-card.plain{background:var(--panel); border:1px solid var(--border)}
   /* Franja breve de uso y pie, como el contenido bajo la calculadora */
   .usage{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px;
@@ -151,7 +163,8 @@
     color:var(--muted); font-size:.88rem; font-weight:600}
   .site-foot a{color:inherit; text-decoration:none}
   .site-foot a:hover{color:var(--blue-text); text-decoration:underline; text-underline-offset:3px}
-  .site-foot .foot-download{color:var(--blue-text); font-weight:700}
+  .site-foot .foot-download{color:var(--blue-text); font-weight:700;
+    text-decoration:underline; text-underline-offset:3px}
 
   /* La calculadora, idéntica a la app móvil: fondo propio, sin tarjeta
      blanca ni pantalla enmarcada, teclas casi cuadradas de radio 6 y
@@ -161,6 +174,7 @@
     width:100%; display:flex; flex-direction:column;
     background:var(--calc-bg); color:var(--calc-text);
     border:1px solid var(--calc-border); border-radius:12px; box-shadow:var(--shadow);
+    transition:background-color .25s ease, color .25s ease, border-color .25s ease;
     padding:6px 5px; gap:4px;
   }
   [hidden]{display:none !important}
@@ -186,7 +200,7 @@
 
   /* Menú lateral de la app: cajón sobre la calculadora con velo oscuro */
   .drawer-scrim{
-    position:absolute; inset:0; z-index:39; background:rgba(0,0,0,.30);
+    position:absolute; inset:0; z-index:39; background:rgba(2,12,36,.30);
     opacity:0; pointer-events:none; transition:opacity .2s ease;
   }
   .drawer-scrim.on{opacity:1; pointer-events:auto}
@@ -281,7 +295,7 @@
   .key.op{font-size:24px}
   .key.equals{background:var(--blue); color:var(--calc-equals-text); font-size:24px}
   .key:active, .key.selected{background:var(--calc-selected)}
-  .key.equals:active{background:var(--blue-dark)}
+  .key.equals:active{background:var(--calc-selected); color:var(--calc-text)}
   .calc.sci .key{font-size:18px}
   .calc.sci .key.num{font-size:24px}
   .calc.sci .key.sci-fn{font-size:17px}
@@ -292,18 +306,19 @@
   .history{
     display:flex; flex-direction:column;
     background:var(--panel); border:1px solid var(--border); border-radius:22px;
+    transition:background-color .25s ease, color .25s ease, border-color .25s ease;
     padding:16px; gap:10px; min-height:0;
   }
   .history h2{margin:0; font-size:1rem; font-weight:800}
   .history-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
   .history-clear{font-size:.82rem; font-weight:700; color:var(--muted); padding:8px 10px; border-radius:999px}
-  .history-clear:hover{color:var(--danger); background:var(--danger-soft)}
+  .history-clear:hover{color:var(--blue-text); background:var(--hover)}
   .history-list{overflow-y:auto; display:flex; flex-direction:column; gap:6px; min-height:0; padding-right:2px}
   .history-item{
     text-align:right; padding:12px 14px; border-radius:16px; background:var(--bg);
     display:flex; flex-direction:column; gap:2px; width:100%;
   }
-  .history-item:hover{background:var(--bg)}
+  .history-item:hover{background:var(--hover)}
   .history-item .h-expr{color:var(--muted); font-size:.92rem; word-break:break-all}
   .history-item .h-result{font-weight:800; font-size:1.25rem; word-break:break-all}
   .history-empty{color:var(--muted); font-size:.92rem; line-height:1.55; margin:auto 6px; text-align:center}
@@ -364,7 +379,7 @@
     }
     .history.open{transform:translateX(0)}
     .backdrop{
-      display:block; position:fixed; inset:0; z-index:29; background:rgba(10,12,20,.45);
+      display:block; position:fixed; inset:0; z-index:29; background:rgba(2,12,36,.45);
       opacity:0; pointer-events:none; transition:opacity .25s ease;
     }
     .backdrop.on{opacity:1; pointer-events:auto}
@@ -383,7 +398,7 @@
     }
     .history.open{transform:translateX(0)}
     .backdrop{
-      display:block; position:fixed; inset:0; z-index:29; background:rgba(10,12,20,.45);
+      display:block; position:fixed; inset:0; z-index:29; background:rgba(2,12,36,.45);
       opacity:0; pointer-events:none; transition:opacity .25s ease;
     }
     .backdrop.on{opacity:1; pointer-events:auto}
@@ -1332,11 +1347,22 @@ document.getElementById("dateMinusBtn").addEventListener("click", function(){
 });
 
 /* ===== Tema: sistema, claro u oscuro ===== */
+// La barra del navegador lleva el fondo de la paleta activa
+function syncThemeColor(){
+  var forced = document.documentElement.getAttribute("data-theme");
+  var dark = forced ? forced === "dark"
+    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
+    m.setAttribute("content", dark ? "#020c24" : "#edf3ff");
+  });
+}
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor);
 document.querySelectorAll("[data-theme-btn]").forEach(function(btn){
   btn.addEventListener("click", function(){
     var theme = btn.getAttribute("data-theme-btn");
     if (theme === "system") document.documentElement.removeAttribute("data-theme");
     else document.documentElement.setAttribute("data-theme", theme);
+    syncThemeColor();
     document.querySelectorAll("[data-theme-btn]").forEach(function(b){
       b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-btn") === theme));
     });
