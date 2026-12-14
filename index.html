@@ -7,8 +7,108 @@
 <!-- La barra del navegador también lleva el fondo de la paleta -->
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf3ff" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020c24" />
-<link rel="icon" href="data:," />
-<title>Calculadora MiCs</title>
+<!-- Icono de Emilio, tal cual: pestaña del navegador y pantalla de inicio -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNy4xLjEsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iQ2FwYV8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCINCgkgdmlld0JveD0iMCAwIDUxMiA1MTIiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDUxMiA1MTI7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+DQoJLnN0MHtmaWxsOiNDRkU0RkI7fQ0KCS5zdDF7ZmlsbDp1cmwoI1NWR0lEXzFfKTt9DQoJLnN0MntmaWxsOiMyMDIxMjQ7fQ0KCS5zdDN7ZmlsbDojMzU2RkYwO30NCgkuc3Q0e2ZpbGw6IzYzNjY2Rjt9DQoJLnN0NXtmaWxsOiM0NDQ2NEM7fQ0KCS5zdDZ7ZmlsbDojRkVGRUZEO30NCjwvc3R5bGU+DQo8Zz4NCgk8cmVjdCB4PSIwLjUiIGNsYXNzPSJzdDAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIi8+DQoJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8xXyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSItNDMuNzg0IiB5MT0iMTA4LjczNzUiIHgyPSI0MTUuOTEyNCIgeTI9IjMzNC4xNzc1Ij4NCgkJPHN0b3AgIG9mZnNldD0iOS42NjM2NjFlLTAyIiBzdHlsZT0ic3RvcC1jb2xvcjojRjVGOUZEIi8+DQoJCTxzdG9wICBvZmZzZXQ9IjAuNDEyNSIgc3R5bGU9InN0b3AtY29sb3I6I0VDRjRGQyIvPg0KCQk8c3RvcCAgb2Zmc2V0PSIwLjU2NzQiIHN0eWxlPSJzdG9wLWNvbG9yOiNFNUYwRkMiLz4NCgkJPHN0b3AgIG9mZnNldD0iMC44NjUyIiBzdHlsZT0ic3RvcC1jb2xvcjojRDJFNkZDIi8+DQoJCTxzdG9wICBvZmZzZXQ9IjAuOTk0NCIgc3R5bGU9InN0b3AtY29sb3I6I0JCREFGQyIvPg0KCTwvbGluZWFyR3JhZGllbnQ+DQoJPHJlY3QgeD0iMC41IiBjbGFzcz0ic3QxIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIvPg0KPC9nPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xMzkuMSw0MjNjLTIsMC0zLjUtMC4zLTQuNS0wLjhjLTAuOS0wLjUtMS42LTEuMy0xLjktMi4zYy0wLjMtMS0wLjUtMi0wLjUtMy4ydi01OS4yYzAtMS4xLDAuMS0yLjEsMC41LTMNCgkJCWMwLjMtMC45LDAuOS0xLjYsMS45LTIuM2MxLTAuNiwyLjUtMC45LDQuNi0wLjljMS42LDAsMi44LDAuMSwzLjYsMC4zYzAuOCwwLjIsMS40LDAuNSwxLjksMC44YzAuNSwwLjMsMC45LDAuNywxLjQsMS4yDQoJCQlsMjcuNCwzNC45SDE3MWwyNy41LTM1LjFjMC41LTAuNSwxLjEtMSwxLjYtMS4yYzAuNS0wLjMsMS4yLTAuNSwyLTAuNmMwLjgtMC4xLDEuOS0wLjIsMy4zLTAuMmMyLjEsMCwzLjYsMC4zLDQuNiwwLjkNCgkJCWMxLDAuNiwxLjYsMS40LDEuOSwyLjRjMC4zLDEsMC40LDIsMC40LDMuMXY1OS4yYzAsMS0wLjEsMi0wLjQsM2MtMC4zLDEtMC45LDEuNy0xLjksMi4zYy0xLDAuNS0yLjYsMC44LTQuNywwLjgNCgkJCWMtMiwwLTMuNS0wLjMtNC41LTAuOWMtMC45LTAuNi0xLjYtMS4zLTEuOS0yLjNjLTAuMy0xLTAuNS0yLTAuNS0zLjF2LTQ0bC0yMC40LDI3Yy0wLjIsMC4zLTAuNiwwLjctMSwxLjINCgkJCWMtMC41LDAuNC0xLjEsMC44LTEuOCwxLjFjLTAuOCwwLjMtMS44LDAuNS0zLDAuNWMtMS4zLDAtMi4zLTAuMi0zLTAuNWMtMC43LTAuMy0xLjMtMC43LTEuNy0xLjFjLTAuNS0wLjQtMC45LTAuOS0xLjItMS4zDQoJCQlMMTQ2LDM3Mi44djQ0LjFjMCwxLTAuMSwyLTAuNCwzYy0wLjMsMS0wLjksMS43LTEuOSwyLjNDMTQyLjcsNDIyLjcsMTQxLjIsNDIzLDEzOS4xLDQyM3oiLz4NCgkJPHBhdGggY2xhc3M9InN0MiIgZD0iTTIzMi43LDQyM2MtMi4zLDAtNC0wLjMtNS4xLTFjLTEtMC42LTEuNy0xLjUtMS45LTIuNWMtMC4zLTEtMC40LTIuMi0wLjQtMy41di00Mi4yYzAtMS4zLDAuMS0yLjQsMC40LTMuNQ0KCQkJYzAuMi0xLDAuOS0xLjgsMi0yLjRjMS4xLTAuNiwyLjgtMC45LDUuMS0wLjljMi4zLDAsNCwwLjMsNS4xLDAuOWMxLDAuNiwxLjcsMS40LDEuOSwyLjVjMC4zLDEuMSwwLjQsMi4zLDAuNCwzLjZ2NDIuMQ0KCQkJYzAsMS4zLTAuMSwyLjQtMC40LDMuNWMtMC4zLDEtMC45LDEuOC0xLjksMi40QzIzNi45LDQyMi43LDIzNS4xLDQyMywyMzIuNyw0MjN6IE0yMzQsMzYzLjdoLTIuNWMtMy44LDAtNi44LTIuOS02LjgtNi41VjM1Ng0KCQkJYzAtMy42LDMuMS02LjUsNi44LTYuNWgyLjVjMy44LDAsNi44LDIuOSw2LjgsNi41djEuMkMyNDAuOCwzNjAuOCwyMzcuOCwzNjMuNywyMzQsMzYzLjd6Ii8+DQoJCTxwYXRoIGNsYXNzPSJzdDMiIGQ9Ik0yOTIuNSw0MjNjLTMuOSwwLTcuOC0wLjUtMTEuOC0xLjZjLTQtMS03LjgtMi42LTExLjQtNC42Yy0zLjYtMi02LjgtNC41LTkuNy03LjZjLTIuOS0zLTUuMS02LjUtNi43LTEwLjQNCgkJCWMtMS42LTMuOS0yLjQtOC4zLTIuNC0xMy4yYzAtNC44LDAuOC05LDIuNC0xMi45YzEuNi0zLjgsMy44LTcuMiw2LjctMTAuMWMyLjgtMi45LDYtNS4zLDkuNy03LjJjMy42LTEuOSw3LjUtMy40LDExLjUtNC40DQoJCQljNC0xLDgtMS41LDEyLTEuNmM0LDAsNy40LDAuNCwxMC4zLDEuMmMyLjksMC44LDUuMywxLjYsNy4yLDIuNGMxLjksMC44LDMuMSwxLjQsMy42LDEuOGMxLjMsMC43LDIuNSwxLjUsMy43LDIuMw0KCQkJYzEuMiwwLjksMS44LDEuOSwxLjksMy4zYzAsMC44LTAuMiwxLjUtMC41LDIuMWMtMC4zLDAuNy0wLjgsMS4zLTEuMywyYy0xLDEuMi0xLjksMi4xLTIuOCwyLjdjLTAuOSwwLjYtMS44LDAuOC0yLjgsMC44DQoJCQljLTAuOSwwLTEuNy0wLjItMi40LTAuNmMtMC44LTAuNC0xLjctMC45LTIuOC0xLjZjLTAuNi0wLjMtMS40LTAuOC0yLjctMS4zYy0xLjItMC42LTIuOC0xLjEtNC44LTEuNmMtMi0wLjUtNC40LTAuOC03LjQtMC44DQoJCQljLTMuMywwLTYuNiwwLjUtOS45LDEuNmMtMy4zLDEuMS02LjIsMi42LTguNyw0LjdjLTIuNiwyLTQuNiw0LjUtNi4xLDcuNWMtMS41LDMtMi4zLDYuNC0yLjMsMTAuMmMwLDMuOSwwLjgsNy4zLDIuMywxMC4zDQoJCQljMS41LDMsMy41LDUuNSw2LjEsNy42YzIuNiwyLDUuNSwzLjYsOC43LDQuNmMzLjMsMSw2LjUsMS42LDkuOSwxLjZjMi43LDAsNS0wLjIsNy0wLjdjMi0wLjQsMy42LTEsNS0xLjcNCgkJCWMxLjMtMC43LDIuNC0xLjIsMy4xLTEuNWMwLjktMC41LDEuNy0wLjksMi41LTEuM2MwLjgtMC40LDEuNi0wLjYsMi41LTAuNmMxLDAsMS45LDAuMywyLjgsMC44YzAuOSwwLjYsMS44LDEuNCwyLjgsMi43DQoJCQljMC42LDAuOCwxLDEuNSwxLjMsMi4yYzAuMywwLjcsMC40LDEuNCwwLjQsMi4yYy0wLjEsMS4yLTAuNywyLjMtMS44LDMuMmMtMS4yLDAuOS0yLjQsMS42LTMuNiwyLjJjLTAuNiwwLjMtMS45LDEtMy43LDEuOQ0KCQkJYy0xLjgsMC45LTQuMiwxLjctNy4xLDIuNEMzMDAuMiw0MjIuNiwyOTYuNiw0MjMsMjkyLjUsNDIzeiIvPg0KCQk8cGF0aCBjbGFzcz0ic3QzIiBkPSJNMzUyLjksNDIzYy0yLjMsMC00LjgtMC4yLTcuNC0wLjdjLTIuNy0wLjUtNS4yLTEuMS03LjctMmMtMi41LTAuOS00LjYtMS45LTYuNC0zLjFjLTEuOC0xLjItMy0yLjYtMy41LTQuMQ0KCQkJYy0wLjMtMC44LTAuNC0xLjYtMC4zLTIuNGMwLTAuOCwwLjMtMS42LDAuOC0yLjVjMC41LTAuOSwxLjItMS44LDItMi43YzAuOC0wLjksMS43LTEuNCwyLjYtMS42YzAuOS0wLjEsMiwwLjEsMy4zLDAuOA0KCQkJYzEuMywwLjQsMi42LDEsNC4xLDEuNmMxLjQsMC43LDIuOSwxLjMsNC40LDJjMS41LDAuNywzLjEsMS4yLDQuNywxLjZjMS42LDAuNCwzLjIsMC42LDQuNywwLjZjMy40LDAsNi4xLTAuNSw4LTEuNg0KCQkJYzItMSwzLTIuNSwzLTQuNGMwLTEuMS0wLjMtMi0wLjktMi44Yy0wLjYtMC44LTEuNC0xLjUtMi41LTIuMWMtMS4xLTAuNi0yLjMtMS4xLTMuNy0xLjVjLTEuNC0wLjQtMi45LTAuOC00LjUtMS4yDQoJCQljLTEuNy0wLjQtMy4zLTAuOC00LjktMS4yYy0yLjQtMC42LTQuNy0xLjMtNi45LTIuMWMtMi4yLTAuOC00LjMtMS45LTYuMS0zLjJjLTEuOC0xLjMtMy4zLTMtNC40LTUuMWMtMS4xLTItMS42LTQuNi0xLjYtNy41DQoJCQljMC0zLjcsMS02LjksMy05LjVjMi0yLjYsNC45LTQuNiw4LjctNi4xYzMuOC0xLjQsOC4zLTIuMSwxMy42LTIuMWMxLjgsMCwzLjYsMC4xLDUuMywwLjRjMS43LDAuMiwzLjMsMC42LDQuOSwxLjENCgkJCWMxLjYsMC41LDMuMiwxLDQuNywxLjdjMS41LDAuNywzLDEuNCw0LjMsMi4yYzIuMywxLjIsMy41LDIuNSwzLjYsNC4xYzAuMSwxLjUtMC42LDMuMi0xLjksNC45Yy0xLDEuMi0yLDIuMS0zLDIuNg0KCQkJYy0xLDAuNS0yLjEsMC40LTMuMi0wLjFjLTEuNS0wLjctMy0xLjQtNC43LTIuMWMtMS43LTAuNy0zLjQtMS40LTUuMi0yYy0xLjgtMC42LTMuNi0wLjktNS42LTAuOWMtMS44LDAtMy41LDAuMi00LjksMC43DQoJCQljLTEuNSwwLjUtMi42LDEuMi0zLjMsMi4xYy0wLjcsMC45LTEuMSwyLTEuMSwzLjFjMCwxLjIsMC40LDIuMSwxLjEsMi45YzAuNywwLjcsMS43LDEuNCwyLjksMS45YzEuMiwwLjUsMi42LDAuOSw0LjMsMS4zDQoJCQljMS42LDAuNCwzLjQsMC43LDUuMiwxLjFjMi42LDAuNSw1LjIsMS4xLDcuOCwxLjljMi43LDAuNyw1LjEsMS44LDcuNCwzLjFjMi4yLDEuMyw0LjEsMy4xLDUuNCw1LjNjMS40LDIuMiwyLjEsNS4xLDIuMSw4LjUNCgkJCWMwLDYuMS0yLjUsMTAuOC03LjQsMTQuMUMzNjguNCw0MjEuMywzNjEuNiw0MjMsMzUyLjksNDIzeiIvPg0KCTwvZz4NCgk8Zz4NCgkJPGc+DQoJCQk8ZyBpZD0iWE1MSURfMDAwMDAxMDg5OTE1MDk3ODUyMDA5Nzk2MjAwMDAwMDkzNjYyNjgwNjI4NjAxMTEwMDdfIj4NCgkJCQk8Zz4NCgkJCQkJPHBhdGggY2xhc3M9InN0NCIgZD0iTTM1Ny4zLDEyOXY2OC4zSDI0OC40Vjg5aDY4LjlDMzM5LjQsODksMzU3LjMsMTA2LjksMzU3LjMsMTI5eiIvPg0KCQkJCQk8cGF0aCBjbGFzcz0ic3Q1IiBkPSJNMjQ4LjQsMzA2LjhWMTk3LjNoMTA4Ljl2NjkuNWMwLDIyLjEtMTcuOSw0MC00MCw0MEgyNDguNHoiLz4NCgkJCQkJPHBhdGggY2xhc3M9InN0MiIgZD0iTTI0OC40LDMwNi44aC02OC45Yy0yMi4xLDAtNDAtMTcuOS00MC00MHYtNjkuNWgxMDguOVYzMDYuOHoiLz4NCgkJCQkJPHBhdGggY2xhc3M9InN0NSIgZD0iTTEzOS41LDE5Ny4zVjEyOWMwLTIyLjEsMTcuOS00MCw0MC00MGg2OC45djEwOC4zSDEzOS41eiIvPg0KCQkJCTwvZz4NCgkJCTwvZz4NCgkJPC9nPg0KCQk8Zz4NCgkJCTxjaXJjbGUgY2xhc3M9InN0MyIgY3g9IjMwNS4yIiBjeT0iMjQ5LjYiIHI9IjY4LjMiLz4NCgkJPC9nPg0KCQk8Zz4NCgkJCTxnPg0KCQkJCTxwYXRoIGNsYXNzPSJzdDYiIGQ9Ik0xNzguNCwxNTQuOGMtMS4zLDAtMi42LTAuMS0zLjgtMC40Yy0xLjMtMC4yLTIuMy0xLTMuMS0yLjJjLTAuOC0xLjItMS4yLTMuMy0xLjItNi4yYzAtMywwLjQtNS4xLDEuMy02LjMNCgkJCQkJYzAuOS0xLjIsMi0xLjksMy40LTIuMmMxLjQtMC4yLDIuOC0wLjQsNC4yLTAuNGgzMS41YzEuNCwwLDIuOCwwLjEsNC4xLDAuNGMxLjMsMC4yLDIuNCwxLDMuMywyLjJjMC45LDEuMiwxLjMsMy4zLDEuMyw2LjMNCgkJCQkJYzAsMi45LTAuNCw1LTEuMiw2LjJjLTAuOCwxLjItMS44LDEuOS0zLjEsMi4yYy0xLjIsMC4yLTIuNSwwLjQtMy45LDAuNEgxNzguNHogTTE5NC44LDE3MC41Yy0yLjksMC01LTAuNC02LjItMS4zDQoJCQkJCWMtMS4yLTAuOS0xLjktMi0yLjItMy4zYy0wLjItMS4zLTAuNC0yLjctMC40LTQuMXYtMzEuNmMwLTEuNCwwLjEtMi44LDAuNC00LjFjMC4yLTEuMywxLTIuNCwyLjItMy4yYzEuMi0wLjksMy4zLTEuMyw2LjItMS4zDQoJCQkJCWMyLjksMCw1LDAuNCw2LjIsMS4zYzEuMiwwLjksMS45LDEuOSwyLjIsMy4zYzAuMiwxLjMsMC40LDIuNywwLjQsNC4xdjMxLjZjMCwxLjQtMC4xLDIuOC0wLjQsNC4xYy0wLjIsMS4zLTEsMi40LTIuMiwzLjMNCgkJCQkJQzE5OS44LDE3MC4xLDE5Ny43LDE3MC41LDE5NC44LDE3MC41eiIvPg0KCQkJPC9nPg0KCQk8L2c+DQoJCTxnPg0KCQkJPGc+DQoJCQkJPHBhdGggY2xhc3M9InN0NiIgZD0iTTE4OS40LDI2Ny40Yy0wLjksMC45LTEuOSwxLjctMywyLjRjLTEuMSwwLjctMi4zLDAuOS0zLjgsMC42Yy0xLjUtMC4zLTMuMi0xLjUtNS4zLTMuNQ0KCQkJCQljLTIuMS0yLjEtMy4zLTMuOS0zLjUtNS40Yy0wLjItMS41LDAuMS0yLjgsMC45LTMuOWMwLjgtMS4yLDEuNy0yLjIsMi43LTMuMmwyMi4yLTIyLjJjMS0xLDIuMS0xLjksMy4yLTIuNw0KCQkJCQljMS4xLTAuOCwyLjQtMSwzLjktMC44YzEuNSwwLjMsMy4zLDEuNSw1LjQsMy42YzIuMSwyLjEsMy4yLDMuOCwzLjUsNS4yYzAuMywxLjQsMC4xLDIuNy0wLjYsMy43Yy0wLjcsMS4xLTEuNSwyLjEtMi41LDMNCgkJCQkJTDE4OS40LDI2Ny40eiBNMjEyLjEsMjY2LjljLTIuMSwyLjEtMy44LDMuMi01LjMsMy40Yy0xLjUsMC4yLTIuOCwwLTMuOS0wLjhjLTEuMS0wLjgtMi4yLTEuNy0zLjItMi43bC0yMi4zLTIyLjMNCgkJCQkJYy0xLTEtMS45LTIuMS0yLjYtMy4yYy0wLjgtMS4xLTEtMi40LTAuNy0zLjljMC4zLTEuNSwxLjQtMy4yLDMuNS01LjNjMi4xLTIuMSwzLjgtMy4yLDUuMy0zLjVjMS41LTAuMywyLjcsMCwzLjksMC44DQoJCQkJCWMxLjEsMC44LDIuMiwxLjcsMy4yLDIuN2wyMi4zLDIyLjNjMSwxLDEuOSwyLjEsMi43LDMuMmMwLjgsMS4xLDEsMi40LDAuOCwzLjlDMjE1LjMsMjYzLDIxNC4yLDI2NC44LDIxMi4xLDI2Ni45eiIvPg0KCQkJPC9nPg0KCQk8L2c+DQoJCTxnPg0KCQkJPGc+DQoJCQkJPHBhdGggY2xhc3M9InN0NiIgZD0iTTI5Mi41LDE1NC44Yy0xLjEsMC0yLjItMC4xLTMuNS0wLjRjLTEuMy0wLjItMi40LTEtMy4yLTIuMmMtMC45LTEuMi0xLjMtMy4zLTEuMy02LjMNCgkJCQkJYzAtMi45LDAuNS00LjksMS40LTYuMWMwLjktMS4yLDItMS45LDMuMy0yLjFjMS4zLTAuMiwyLjQtMC40LDMuNS0wLjRoMjMuNWMxLjEsMCwyLjMsMC4xLDMuNiwwLjRjMS4zLDAuMiwyLjQsMSwzLjIsMi4yDQoJCQkJCWMwLjksMS4yLDEuMywzLjMsMS4zLDYuMmMwLDIuOS0wLjQsNS0xLjMsNi4yYy0wLjksMS4yLTEuOSwyLTMuMSwyLjJjLTEuMiwwLjItMi41LDAuNC0zLjgsMC40SDI5Mi41eiIvPg0KCQkJPC9nPg0KCQk8L2c+DQoJCTxnPg0KCQkJPGc+DQoJCQkJPHBhdGggY2xhc3M9InN0NiIgZD0iTTI5MCwyNjguNGMtMS4xLDAtMi4yLTAuMS0zLjQtMC4zYy0xLjItMC4yLTIuMi0wLjktMy4xLTIuMWMtMC45LTEuMi0xLjMtMy4yLTEuMy02LjENCgkJCQkJYzAtMi44LDAuNC00LjcsMS4zLTUuOWMwLjktMS4yLDEuOS0xLjksMy4xLTIuMWMxLjItMC4yLDIuMy0wLjMsMy40LTAuM2gyOC42YzEuMSwwLDIuMiwwLjEsMy40LDAuNGMxLjIsMC4yLDIuMiwwLjksMy4xLDIuMQ0KCQkJCQljMC45LDEuMSwxLjMsMy4xLDEuMyw2YzAsMi44LTAuNCw0LjgtMS4yLDZjLTAuOCwxLjItMS44LDEuOS0zLDIuMWMtMS4yLDAuMi0yLjQsMC4zLTMuNiwwLjNIMjkweiBNMjkwLDI0Ny41DQoJCQkJCWMtMSwwLTIuMS0wLjEtMy4zLTAuM2MtMS4yLTAuMi0yLjItMC45LTMuMS0yLjFjLTAuOS0xLjItMS4zLTMuMi0xLjMtNi4xYzAtMi44LDAuNC00LjcsMS4zLTUuOGMwLjktMS4xLDEuOS0xLjgsMy4xLTIuMQ0KCQkJCQljMS4yLTAuMiwyLjMtMC40LDMuNC0wLjRoMjguNmMxLjEsMCwyLjMsMC4xLDMuNSwwLjRjMS4yLDAuMiwyLjIsMC45LDMuMSwyLjFjMC45LDEuMSwxLjMsMy4xLDEuMyw2YzAsMi44LTAuNCw0LjgtMS4yLDYNCgkJCQkJYy0wLjgsMS4yLTEuOCwxLjktMy4xLDIuMWMtMS4yLDAuMi0yLjUsMC4zLTMuNywwLjNIMjkweiIvPg0KCQkJPC9nPg0KCQk8L2c+DQoJPC9nPg0KPC9nPg0KPC9zdmc+DQo=" />
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNy4xLjEsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iQ2FwYV8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCINCgkgdmlld0JveD0iMCAwIDUxMiA1MTIiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDUxMiA1MTI7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+DQoJLnN0MHtmaWxsOiNDRkU0RkI7fQ0KCS5zdDF7ZmlsbDp1cmwoI1NWR0lEXzFfKTt9DQoJLnN0MntmaWxsOiMyMDIxMjQ7fQ0KCS5zdDN7ZmlsbDojMzU2RkYwO30NCgkuc3Q0e2ZpbGw6IzYzNjY2Rjt9DQoJLnN0NXtmaWxsOiM0NDQ2NEM7fQ0KCS5zdDZ7ZmlsbDojRkVGRUZEO30NCjwvc3R5bGU+DQo8Zz4NCgk8cmVjdCB4PSIwLjUiIGNsYXNzPSJzdDAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIi8+DQoJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8xXyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSItNDMuNzg0IiB5MT0iMTA4LjczNzUiIHgyPSI0MTUuOTEyNCIgeTI9IjMzNC4xNzc1Ij4NCgkJPHN0b3AgIG9mZnNldD0iOS42NjM2NjFlLTAyIiBzdHlsZT0ic3RvcC1jb2xvcjojRjVGOUZEIi8+DQoJCTxzdG9wICBvZmZzZXQ9IjAuNDEyNSIgc3R5bGU9InN0b3AtY29sb3I6I0VDRjRGQyIvPg0KCQk8c3RvcCAgb2Zmc2V0PSIwLjU2NzQiIHN0eWxlPSJzdG9wLWNvbG9yOiNFNUYwRkMiLz4NCgkJPHN0b3AgIG9mZnNldD0iMC44NjUyIiBzdHlsZT0ic3RvcC1jb2xvcjojRDJFNkZDIi8+DQoJCTxzdG9wICBvZmZzZXQ9IjAuOTk0NCIgc3R5bGU9InN0b3AtY29sb3I6I0JCREFGQyIvPg0KCTwvbGluZWFyR3JhZGllbnQ+DQoJPHJlY3QgeD0iMC41IiBjbGFzcz0ic3QxIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIvPg0KPC9nPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xMzkuMSw0MjNjLTIsMC0zLjUtMC4zLTQuNS0wLjhjLTAuOS0wLjUtMS42LTEuMy0xLjktMi4zYy0wLjMtMS0wLjUtMi0wLjUtMy4ydi01OS4yYzAtMS4xLDAuMS0yLjEsMC41LTMNCgkJCWMwLjMtMC45LDAuOS0xLjYsMS45LTIuM2MxLTAuNiwyLjUtMC45LDQuNi0wLjljMS42LDAsMi44LDAuMSwzLjYsMC4zYzAuOCwwLjIsMS40LDAuNSwxLjksMC44YzAuNSwwLjMsMC45LDAuNywxLjQsMS4yDQoJCQlsMjcuNCwzNC45SDE3MWwyNy41LTM1LjFjMC41LTAuNSwxLjEtMSwxLjYtMS4yYzAuNS0wLjMsMS4yLTAuNSwyLTAuNmMwLjgtMC4xLDEuOS0wLjIsMy4zLTAuMmMyLjEsMCwzLjYsMC4zLDQuNiwwLjkNCgkJCWMxLDAuNiwxLjYsMS40LDEuOSwyLjRjMC4zLDEsMC40LDIsMC40LDMuMXY1OS4yYzAsMS0wLjEsMi0wLjQsM2MtMC4zLDEtMC45LDEuNy0xLjksMi4zYy0xLDAuNS0yLjYsMC44LTQuNywwLjgNCgkJCWMtMiwwLTMuNS0wLjMtNC41LTAuOWMtMC45LTAuNi0xLjYtMS4zLTEuOS0yLjNjLTAuMy0xLTAuNS0yLTAuNS0zLjF2LTQ0bC0yMC40LDI3Yy0wLjIsMC4zLTAuNiwwLjctMSwxLjINCgkJCWMtMC41LDAuNC0xLjEsMC44LTEuOCwxLjFjLTAuOCwwLjMtMS44LDAuNS0zLDAuNWMtMS4zLDAtMi4zLTAuMi0zLTAuNWMtMC43LTAuMy0xLjMtMC43LTEuNy0xLjFjLTAuNS0wLjQtMC45LTAuOS0xLjItMS4zDQoJCQlMMTQ2LDM3Mi44djQ0LjFjMCwxLTAuMSwyLTAuNCwzYy0wLjMsMS0wLjksMS43LTEuOSwyLjNDMTQyLjcsNDIyLjcsMTQxLjIsNDIzLDEzOS4xLDQyM3oiLz4NCgkJPHBhdGggY2xhc3M9InN0MiIgZD0iTTIzMi43LDQyM2MtMi4zLDAtNC0wLjMtNS4xLTFjLTEtMC42LTEuNy0xLjUtMS45LTIuNWMtMC4zLTEtMC40LTIuMi0wLjQtMy41di00Mi4yYzAtMS4zLDAuMS0yLjQsMC40LTMuNQ0KCQkJYzAuMi0xLDAuOS0xLjgsMi0yLjRjMS4xLTAuNiwyLjgtMC45LDUuMS0wLjljMi4zLDAsNCwwLjMsNS4xLDAuOWMxLDAuNiwxLjcsMS40LDEuOSwyLjVjMC4zLDEuMSwwLjQsMi4zLDAuNCwzLjZ2NDIuMQ0KCQkJYzAsMS4zLTAuMSwyLjQtMC40LDMuNWMtMC4zLDEtMC45LDEuOC0xLjksMi40QzIzNi45LDQyMi43LDIzNS4xLDQyMywyMzIuNyw0MjN6IE0yMzQsMzYzLjdoLTIuNWMtMy44LDAtNi44LTIuOS02LjgtNi41VjM1Ng0KCQkJYzAtMy42LDMuMS02LjUsNi44LTYuNWgyLjVjMy44LDAsNi44LDIuOSw2LjgsNi41djEuMkMyNDAuOCwzNjAuOCwyMzcuOCwzNjMuNywyMzQsMzYzLjd6Ii8+DQoJCTxwYXRoIGNsYXNzPSJzdDMiIGQ9Ik0yOTIuNSw0MjNjLTMuOSwwLTcuOC0wLjUtMTEuOC0xLjZjLTQtMS03LjgtMi42LTExLjQtNC42Yy0zLjYtMi02LjgtNC41LTkuNy03LjZjLTIuOS0zLTUuMS02LjUtNi43LTEwLjQNCgkJCWMtMS42LTMuOS0yLjQtOC4zLTIuNC0xMy4yYzAtNC44LDAuOC05LDIuNC0xMi45YzEuNi0zLjgsMy44LTcuMiw2LjctMTAuMWMyLjgtMi45LDYtNS4zLDkuNy03LjJjMy42LTEuOSw3LjUtMy40LDExLjUtNC40DQoJCQljNC0xLDgtMS41LDEyLTEuNmM0LDAsNy40LDAuNCwxMC4zLDEuMmMyLjksMC44LDUuMywxLjYsNy4yLDIuNGMxLjksMC44LDMuMSwxLjQsMy42LDEuOGMxLjMsMC43LDIuNSwxLjUsMy43LDIuMw0KCQkJYzEuMiwwLjksMS44LDEuOSwxLjksMy4zYzAsMC44LTAuMiwxLjUtMC41LDIuMWMtMC4zLDAuNy0wLjgsMS4zLTEuMywyYy0xLDEuMi0xLjksMi4xLTIuOCwyLjdjLTAuOSwwLjYtMS44LDAuOC0yLjgsMC44DQoJCQljLTAuOSwwLTEuNy0wLjItMi40LTAuNmMtMC44LTAuNC0xLjctMC45LTIuOC0xLjZjLTAuNi0wLjMtMS40LTAuOC0yLjctMS4zYy0xLjItMC42LTIuOC0xLjEtNC44LTEuNmMtMi0wLjUtNC40LTAuOC03LjQtMC44DQoJCQljLTMuMywwLTYuNiwwLjUtOS45LDEuNmMtMy4zLDEuMS02LjIsMi42LTguNyw0LjdjLTIuNiwyLTQuNiw0LjUtNi4xLDcuNWMtMS41LDMtMi4zLDYuNC0yLjMsMTAuMmMwLDMuOSwwLjgsNy4zLDIuMywxMC4zDQoJCQljMS41LDMsMy41LDUuNSw2LjEsNy42YzIuNiwyLDUuNSwzLjYsOC43LDQuNmMzLjMsMSw2LjUsMS42LDkuOSwxLjZjMi43LDAsNS0wLjIsNy0wLjdjMi0wLjQsMy42LTEsNS0xLjcNCgkJCWMxLjMtMC43LDIuNC0xLjIsMy4xLTEuNWMwLjktMC41LDEuNy0wLjksMi41LTEuM2MwLjgtMC40LDEuNi0wLjYsMi41LTAuNmMxLDAsMS45LDAuMywyLjgsMC44YzAuOSwwLjYsMS44LDEuNCwyLjgsMi43DQoJCQljMC42LDAuOCwxLDEuNSwxLjMsMi4yYzAuMywwLjcsMC40LDEuNCwwLjQsMi4yYy0wLjEsMS4yLTAuNywyLjMtMS44LDMuMmMtMS4yLDAuOS0yLjQsMS42LTMuNiwyLjJjLTAuNiwwLjMtMS45LDEtMy43LDEuOQ0KCQkJYy0xLjgsMC45LTQuMiwxLjctNy4xLDIuNEMzMDAuMiw0MjIuNiwyOTYuNiw0MjMsMjkyLjUsNDIzeiIvPg0KCQk8cGF0aCBjbGFzcz0ic3QzIiBkPSJNMzUyLjksNDIzYy0yLjMsMC00LjgtMC4yLTcuNC0wLjdjLTIuNy0wLjUtNS4yLTEuMS03LjctMmMtMi41LTAuOS00LjYtMS45LTYuNC0zLjFjLTEuOC0xLjItMy0yLjYtMy41LTQuMQ0KCQkJYy0wLjMtMC44LTAuNC0xLjYtMC4zLTIuNGMwLTAuOCwwLjMtMS42LDAuOC0yLjVjMC41LTAuOSwxLjItMS44LDItMi43YzAuOC0wLjksMS43LTEuNCwyLjYtMS42YzAuOS0wLjEsMiwwLjEsMy4zLDAuOA0KCQkJYzEuMywwLjQsMi42LDEsNC4xLDEuNmMxLjQsMC43LDIuOSwxLjMsNC40LDJjMS41LDAuNywzLjEsMS4yLDQuNywxLjZjMS42LDAuNCwzLjIsMC42LDQuNywwLjZjMy40LDAsNi4xLTAuNSw4LTEuNg0KCQkJYzItMSwzLTIuNSwzLTQuNGMwLTEuMS0wLjMtMi0wLjktMi44Yy0wLjYtMC44LTEuNC0xLjUtMi41LTIuMWMtMS4xLTAuNi0yLjMtMS4xLTMuNy0xLjVjLTEuNC0wLjQtMi45LTAuOC00LjUtMS4yDQoJCQljLTEuNy0wLjQtMy4zLTAuOC00LjktMS4yYy0yLjQtMC42LTQuNy0xLjMtNi45LTIuMWMtMi4yLTAuOC00LjMtMS45LTYuMS0zLjJjLTEuOC0xLjMtMy4zLTMtNC40LTUuMWMtMS4xLTItMS42LTQuNi0xLjYtNy41DQoJCQljMC0zLjcsMS02LjksMy05LjVjMi0yLjYsNC45LTQuNiw4LjctNi4xYzMuOC0xLjQsOC4zLTIuMSwxMy42LTIuMWMxLjgsMCwzLjYsMC4xLDUuMywwLjRjMS43LDAuMiwzLjMsMC42LDQuOSwxLjENCgkJCWMxLjYsMC41LDMuMiwxLDQuNywxLjdjMS41LDAuNywzLDEuNCw0LjMsMi4yYzIuMywxLjIsMy41LDIuNSwzLjYsNC4xYzAuMSwxLjUtMC42LDMuMi0xLjksNC45Yy0xLDEuMi0yLDIuMS0zLDIuNg0KCQkJYy0xLDAuNS0yLjEsMC40LTMuMi0wLjFjLTEuNS0wLjctMy0xLjQtNC43LTIuMWMtMS43LTAuNy0zLjQtMS40LTUuMi0yYy0xLjgtMC42LTMuNi0wLjktNS42LTAuOWMtMS44LDAtMy41LDAuMi00LjksMC43DQoJCQljLTEuNSwwLjUtMi42LDEuMi0zLjMsMi4xYy0wLjcsMC45LTEuMSwyLTEuMSwzLjFjMCwxLjIsMC40LDIuMSwxLjEsMi45YzAuNywwLjcsMS43LDEuNCwyLjksMS45YzEuMiwwLjUsMi42LDAuOSw0LjMsMS4zDQoJCQljMS42LDAuNCwzLjQsMC43LDUuMiwxLjFjMi42LDAuNSw1LjIsMS4xLDcuOCwxLjljMi43LDAuNyw1LjEsMS44LDcuNCwzLjFjMi4yLDEuMyw0LjEsMy4xLDUuNCw1LjNjMS40LDIuMiwyLjEsNS4xLDIuMSw4LjUNCgkJCWMwLDYuMS0yLjUsMTAuOC03LjQsMTQuMUMzNjguNCw0MjEuMywzNjEuNiw0MjMsMzUyLjksNDIzeiIvPg0KCTwvZz4NCgk8Zz4NCgkJPGc+DQoJCQk8ZyBpZD0iWE1MSURfMDAwMDAxMDg5OTE1MDk3ODUyMDA5Nzk2MjAwMDAwMDkzNjYyNjgwNjI4NjAxMTEwMDdfIj4NCgkJCQk8Zz4NCgkJCQkJPHBhdGggY2xhc3M9InN0NCIgZD0iTTM1Ny4zLDEyOXY2OC4zSDI0OC40Vjg5aDY4LjlDMzM5LjQsODksMzU3LjMsMTA2LjksMzU3LjMsMTI5eiIvPg0KCQkJCQk8cGF0aCBjbGFzcz0ic3Q1IiBkPSJNMjQ4LjQsMzA2LjhWMTk3LjNoMTA4Ljl2NjkuNWMwLDIyLjEtMTcuOSw0MC00MCw0MEgyNDguNHoiLz4NCgkJCQkJPHBhdGggY2xhc3M9InN0MiIgZD0iTTI0OC40LDMwNi44aC02OC45Yy0yMi4xLDAtNDAtMTcuOS00MC00MHYtNjkuNWgxMDguOVYzMDYuOHoiLz4NCgkJCQkJPHBhdGggY2xhc3M9InN0NSIgZD0iTTEzOS41LDE5Ny4zVjEyOWMwLTIyLjEsMTcuOS00MCw0MC00MGg2OC45djEwOC4zSDEzOS41eiIvPg0KCQkJCTwvZz4NCgkJCTwvZz4NCgkJPC9nPg0KCQk8Zz4NCgkJCTxjaXJjbGUgY2xhc3M9InN0MyIgY3g9IjMwNS4yIiBjeT0iMjQ5LjYiIHI9IjY4LjMiLz4NCgkJPC9nPg0KCQk8Zz4NCgkJCTxnPg0KCQkJCTxwYXRoIGNsYXNzPSJzdDYiIGQ9Ik0xNzguNCwxNTQuOGMtMS4zLDAtMi42LTAuMS0zLjgtMC40Yy0xLjMtMC4yLTIuMy0xLTMuMS0yLjJjLTAuOC0xLjItMS4yLTMuMy0xLjItNi4yYzAtMywwLjQtNS4xLDEuMy02LjMNCgkJCQkJYzAuOS0xLjIsMi0xLjksMy40LTIuMmMxLjQtMC4yLDIuOC0wLjQsNC4yLTAuNGgzMS41YzEuNCwwLDIuOCwwLjEsNC4xLDAuNGMxLjMsMC4yLDIuNCwxLDMuMywyLjJjMC45LDEuMiwxLjMsMy4zLDEuMyw2LjMNCgkJCQkJYzAsMi45LTAuNCw1LTEuMiw2LjJjLTAuOCwxLjItMS44LDEuOS0zLjEsMi4yYy0xLjIsMC4yLTIuNSwwLjQtMy45LDAuNEgxNzguNHogTTE5NC44LDE3MC41Yy0yLjksMC01LTAuNC02LjItMS4zDQoJCQkJCWMtMS4yLTAuOS0xLjktMi0yLjItMy4zYy0wLjItMS4zLTAuNC0yLjctMC40LTQuMXYtMzEuNmMwLTEuNCwwLjEtMi44LDAuNC00LjFjMC4yLTEuMywxLTIuNCwyLjItMy4yYzEuMi0wLjksMy4zLTEuMyw2LjItMS4zDQoJCQkJCWMyLjksMCw1LDAuNCw2LjIsMS4zYzEuMiwwLjksMS45LDEuOSwyLjIsMy4zYzAuMiwxLjMsMC40LDIuNywwLjQsNC4xdjMxLjZjMCwxLjQtMC4xLDIuOC0wLjQsNC4xYy0wLjIsMS4zLTEsMi40LTIuMiwzLjMNCgkJCQkJQzE5OS44LDE3MC4xLDE5Ny43LDE3MC41LDE5NC44LDE3MC41eiIvPg0KCQkJPC9nPg0KCQk8L2c+DQoJCTxnPg0KCQkJPGc+DQoJCQkJPHBhdGggY2xhc3M9InN0NiIgZD0iTTE4OS40LDI2Ny40Yy0wLjksMC45LTEuOSwxLjctMywyLjRjLTEuMSwwLjctMi4zLDAuOS0zLjgsMC42Yy0xLjUtMC4zLTMuMi0xLjUtNS4zLTMuNQ0KCQkJCQljLTIuMS0yLjEtMy4zLTMuOS0zLjUtNS40Yy0wLjItMS41LDAuMS0yLjgsMC45LTMuOWMwLjgtMS4yLDEuNy0yLjIsMi43LTMuMmwyMi4yLTIyLjJjMS0xLDIuMS0xLjksMy4yLTIuNw0KCQkJCQljMS4xLTAuOCwyLjQtMSwzLjktMC44YzEuNSwwLjMsMy4zLDEuNSw1LjQsMy42YzIuMSwyLjEsMy4yLDMuOCwzLjUsNS4yYzAuMywxLjQsMC4xLDIuNy0wLjYsMy43Yy0wLjcsMS4xLTEuNSwyLjEtMi41LDMNCgkJCQkJTDE4OS40LDI2Ny40eiBNMjEyLjEsMjY2LjljLTIuMSwyLjEtMy44LDMuMi01LjMsMy40Yy0xLjUsMC4yLTIuOCwwLTMuOS0wLjhjLTEuMS0wLjgtMi4yLTEuNy0zLjItMi43bC0yMi4zLTIyLjMNCgkJCQkJYy0xLTEtMS45LTIuMS0yLjYtMy4yYy0wLjgtMS4xLTEtMi40LTAuNy0zLjljMC4zLTEuNSwxLjQtMy4yLDMuNS01LjNjMi4xLTIuMSwzLjgtMy4yLDUuMy0zLjVjMS41LTAuMywyLjcsMCwzLjksMC44DQoJCQkJCWMxLjEsMC44LDIuMiwxLjcsMy4yLDIuN2wyMi4zLDIyLjNjMSwxLDEuOSwyLjEsMi43LDMuMmMwLjgsMS4xLDEsMi40LDAuOCwzLjlDMjE1LjMsMjYzLDIxNC4yLDI2NC44LDIxMi4xLDI2Ni45eiIvPg0KCQkJPC9nPg0KCQk8L2c+DQoJCTxnPg0KCQkJPGc+DQoJCQkJPHBhdGggY2xhc3M9InN0NiIgZD0iTTI5Mi41LDE1NC44Yy0xLjEsMC0yLjItMC4xLTMuNS0wLjRjLTEuMy0wLjItMi40LTEtMy4yLTIuMmMtMC45LTEuMi0xLjMtMy4zLTEuMy02LjMNCgkJCQkJYzAtMi45LDAuNS00LjksMS40LTYuMWMwLjktMS4yLDItMS45LDMuMy0yLjFjMS4zLTAuMiwyLjQtMC40LDMuNS0wLjRoMjMuNWMxLjEsMCwyLjMsMC4xLDMuNiwwLjRjMS4zLDAuMiwyLjQsMSwzLjIsMi4yDQoJCQkJCWMwLjksMS4yLDEuMywzLjMsMS4zLDYuMmMwLDIuOS0wLjQsNS0xLjMsNi4yYy0wLjksMS4yLTEuOSwyLTMuMSwyLjJjLTEuMiwwLjItMi41LDAuNC0zLjgsMC40SDI5Mi41eiIvPg0KCQkJPC9nPg0KCQk8L2c+DQoJCTxnPg0KCQkJPGc+DQoJCQkJPHBhdGggY2xhc3M9InN0NiIgZD0iTTI5MCwyNjguNGMtMS4xLDAtMi4yLTAuMS0zLjQtMC4zYy0xLjItMC4yLTIuMi0wLjktMy4xLTIuMWMtMC45LTEuMi0xLjMtMy4yLTEuMy02LjENCgkJCQkJYzAtMi44LDAuNC00LjcsMS4zLTUuOWMwLjktMS4yLDEuOS0xLjksMy4xLTIuMWMxLjItMC4yLDIuMy0wLjMsMy40LTAuM2gyOC42YzEuMSwwLDIuMiwwLjEsMy40LDAuNGMxLjIsMC4yLDIuMiwwLjksMy4xLDIuMQ0KCQkJCQljMC45LDEuMSwxLjMsMy4xLDEuMyw2YzAsMi44LTAuNCw0LjgtMS4yLDZjLTAuOCwxLjItMS44LDEuOS0zLDIuMWMtMS4yLDAuMi0yLjQsMC4zLTMuNiwwLjNIMjkweiBNMjkwLDI0Ny41DQoJCQkJCWMtMSwwLTIuMS0wLjEtMy4zLTAuM2MtMS4yLTAuMi0yLjItMC45LTMuMS0yLjFjLTAuOS0xLjItMS4zLTMuMi0xLjMtNi4xYzAtMi44LDAuNC00LjcsMS4zLTUuOGMwLjktMS4xLDEuOS0xLjgsMy4xLTIuMQ0KCQkJCQljMS4yLTAuMiwyLjMtMC40LDMuNC0wLjRoMjguNmMxLjEsMCwyLjMsMC4xLDMuNSwwLjRjMS4yLDAuMiwyLjIsMC45LDMuMSwyLjFjMC45LDEuMSwxLjMsMy4xLDEuMyw2YzAsMi44LTAuNCw0LjgtMS4yLDYNCgkJCQkJYy0wLjgsMS4yLTEuOCwxLjktMy4xLDIuMWMtMS4yLDAuMi0yLjUsMC4zLTMuNywwLjNIMjkweiIvPg0KCQkJPC9nPg0KCQk8L2c+DQoJPC9nPg0KPC9nPg0KPC9zdmc+DQo=" />
+<!-- SEO: título y descripción con los términos que posicionan en las
+     calculadoras de la competencia y que esta página sí cumple:
+     online gratis/gratuita, en línea, virtual, básica, simple,
+     estándar, científica y de fechas, sin registro ni descargar -->
+<title>Calculadora online gratis — MiCs: básica, científica y de fechas</title>
+<meta name="description" content="Calculadora online gratis y sin registro: básica y simple, científica con trigonometría y de fechas. En el navegador, sin descargar, en móvil, tablet y PC." />
+<meta name="keywords" content="calculadora online gratis, calculadora gratuita, calculadora en línea, calculadora virtual, calculadora básica, calculadora simple, calculadora estándar, calculadora científica online, calculadora de fechas, días entre dos fechas" />
+<meta name="author" content="Millio Creations" />
+<meta name="robots" content="index, follow" />
+<!-- La dirección oficial de esta página, para que Google no la duplique -->
+<link rel="canonical" href="https://www.milliocreations.com/calculadora-mics-web/" />
+<link rel="alternate" hreflang="es" href="https://www.milliocreations.com/calculadora-mics-web/" />
+<link rel="alternate" hreflang="x-default" href="https://www.milliocreations.com/calculadora-mics-web/" />
+<!-- Cómo se ve el enlace al compartirlo en redes y mensajería -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:site_name" content="Millio Creations" />
+<meta property="og:title" content="Calculadora online gratis — MiCs: básica, científica y de fechas" />
+<meta property="og:description" content="Calculadora online gratis y sin registro: básica y simple, científica con trigonometría y de fechas. En el navegador, sin descargar, en móvil, tablet y PC." />
+<meta property="og:url" content="https://www.milliocreations.com/calculadora-mics-web/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Calculadora online gratis — MiCs: básica, científica y de fechas" />
+<meta name="twitter:description" content="Calculadora online gratis y sin registro: básica y simple, científica con trigonometría y de fechas. En el navegador, sin descargar, en móvil, tablet y PC." />
+<!-- Datos estructurados: le dicen a Google que es una aplicación web gratuita -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora MiCs",
+  "alternateName": "Calculadora online gratis MiCs",
+  "url": "https://www.milliocreations.com/calculadora-mics-web/",
+  "description": "Calculadora online gratis, en línea y virtual, sencilla, rápida y clara: calculadora básica, simple y estándar, calculadora científica online con trigonometría y calculadora de fechas, sin registro y sin descargar, en el navegador del móvil, la tablet y el ordenador.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "es",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Millio Creations",
+    "url": "https://www.milliocreations.com/"
+  },
+  "featureList": [
+    "Calculadora básica, simple y estándar: suma, resta, multiplicación, división, porcentajes, paréntesis, raíz cuadrada y potencias",
+    "Memoria MC, MR, M+, M− y MS, historial de cálculos y teclado físico",
+    "Calculadora científica online: trigonometría (seno, coseno, tangente e inversas), logaritmos log y ln, raíces, potencias, factorial y constantes π y e",
+    "Grados y radianes (DEG/RAD) y notación científica F-E",
+    "Calculadora de fechas: días entre dos fechas y diferencia entre fechas",
+    "Sumar o restar días, semanas, meses y años a una fecha",
+    "Gratis y sin registro, sin descargar ni instalar: en el navegador del móvil, la tablet y el ordenador"
+  ]
+}
+</script>
+<!-- Preguntas frecuentes: el mismo texto que se ve en la página -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿La calculadora online es gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Calculadora MiCs es una calculadora online gratuita: puedes usar los modos estándar, científico y de fechas sin pagar y sin registro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hay que registrarse o descargar algo para usarla?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Es una calculadora virtual que funciona directamente en el navegador, sin descargar ni instalar nada, en el móvil, la tablet y el ordenador."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué diferencia hay entre la calculadora básica o estándar y la científica?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La básica o estándar resuelve las cuentas del día a día (suma, resta, multiplicación, división, porcentajes, raíz cuadrada y potencias) con memoria e historial. La científica añade trigonometría, logaritmos, factorial, las constantes π y e, grados y radianes y notación científica."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo calculo los días entre dos fechas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Abre el modo Fechas, elige «Diferencia» y marca la fecha «Desde» y la fecha «Hasta»: verás la diferencia en años, meses y días, el total de días y las semanas. Con «Sumar o restar» puedes añadir o quitar días, semanas, meses y años a una fecha."
+      }
+    }
+  ]
+}
+</script>
 <!-- Fuente de la casa: Plus Jakarta Sans -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -163,6 +263,30 @@
     border-top:1px solid var(--border); padding-top:26px}
   .usage h3{margin:0 0 8px; font-size:.98rem; font-weight:800; white-space:nowrap}
   .usage p{margin:0; color:var(--muted); line-height:1.6; font-size:.9rem}
+  /* Contenido SEO discreto bajo el bloque principal: qué hace cada
+     calculadora y preguntas frecuentes, en tarjetas de la paleta
+     (celeste de operador en claro, navy en oscuro) */
+  .seo{margin-top:40px; border-top:1px solid var(--border); padding-top:30px}
+  .seo-intro{max-width:760px}
+  .seo h2{margin:0 0 10px; font-size:1.35rem; font-weight:800; letter-spacing:-.02em}
+  .seo-intro p{margin:0; color:var(--muted); line-height:1.65; font-size:.95rem}
+  .seo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px}
+  .seo-card{background:var(--calc-operator); border:1px solid var(--border); border-radius:16px;
+    padding:18px; transition:background-color .25s ease, border-color .25s ease}
+  .seo-card h3{margin:0 0 8px; font-size:1rem; font-weight:800}
+  .seo-card p{margin:0; color:var(--muted); line-height:1.6; font-size:.9rem}
+  .seo-faq-title{margin-top:34px}
+  .faq-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+  .faq-item{background:var(--calc-operator); border:1px solid var(--border); border-radius:16px;
+    padding:6px 18px; transition:background-color .25s ease, border-color .25s ease}
+  .faq-item summary{cursor:pointer; font-weight:700; font-size:.95rem; padding:12px 0;
+    list-style-position:outside}
+  .faq-item summary:focus-visible{outline:3px solid var(--blue); outline-offset:2px; border-radius:6px}
+  .faq-item p{margin:0 0 14px; color:var(--muted); line-height:1.6; font-size:.9rem}
+  @media (max-width:900px){
+    .seo-grid{grid-template-columns:1fr}
+    .faq-grid{grid-template-columns:1fr}
+  }
   .site-foot{border-top:1px solid var(--border); margin-top:36px; padding:20px 0 8px;
     display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
     color:var(--muted); font-size:.88rem; font-weight:600}
@@ -463,8 +587,9 @@
   <section class="hero">
     <div>
       <p class="kicker">ESTÁNDAR · CIENTÍFICA · FECHAS</p>
-      <h1>Sencilla, rápida <span class="soft">y clara<span class="dot">.</span></span></h1>
-      <p class="sub">Estándar, científica y fechas en una sola página. Abre, calcula y sigue con lo tuyo.</p>
+      <!-- El titular visible no cambia; la etiqueta accesible describe qué es la página -->
+      <h1 aria-label="Calculadora MiCs, calculadora online gratis, científica, básica y de fechas. Sencilla, rápida y clara.">Sencilla, rápida <span class="soft">y clara<span class="dot">.</span></span></h1>
+      <p class="sub">Calculadora online gratis: simple y básica para el día a día, científica y de fechas en una sola página. Abre, calcula y sigue con lo tuyo.</p>
       <!-- Usar la aplicación: el botón azul y el icono de Play, al
            costado y del mismo alto, llevan a instalar la app Android
            en Google Play (por ahora, la prueba cerrada). -->
@@ -632,6 +757,47 @@
     <div><h3>Vista previa al momento</h3><p>Mientras escribes la operación, el resultado aparece en la pantalla antes de pulsar igual.</p></div>
     <div><h3>Con tu teclado</h3><p>Números y operadores desde el teclado físico: Enter calcula, Retroceso borra un paso y Esc limpia.</p></div>
     <div><h3>Historial a mano</h3><p>Cada cálculo queda guardado en la columna de historial. Tócalo para reutilizar su resultado.</p></div>
+  </section>
+  <!-- Qué hace cada calculadora y preguntas frecuentes: texto útil
+       para quien llega buscando una calculadora online gratis -->
+  <section class="seo" aria-label="Sobre la calculadora">
+    <div class="seo-intro">
+      <h2>Calculadora online gratis, en tu navegador</h2>
+      <p>Calculadora MiCs es una calculadora en línea y virtual, gratuita y sin registro: úsala directamente en el navegador, sin descargar ni instalar nada, desde el móvil, la tablet o el ordenador (PC). Tres modos en una sola página: básica o estándar para el día a día, científica para las cuentas con más pasos y de fechas para tus planes.</p>
+    </div>
+    <div class="seo-grid">
+      <article class="seo-card">
+        <h3>Calculadora básica, simple y estándar</h3>
+        <p>Para las cuentas de cada día: suma, resta, multiplicación y división, además de porcentajes, paréntesis, raíz cuadrada y potencias. Guarda valores con la memoria (MC, MR, M+, M− y MS), revisa el historial de cálculos y escribe también con el teclado físico.</p>
+      </article>
+      <article class="seo-card">
+        <h3>Calculadora científica online</h3>
+        <p>Cuando la cuenta pide más: trigonometría con seno, coseno y tangente y sus inversas, logaritmos log y ln, raíces y potencias, factorial y las constantes π y e. Trabaja en grados o radianes (DEG/RAD) y activa la notación científica F-E cuando la necesites.</p>
+      </article>
+      <article class="seo-card">
+        <h3>Calculadora de fechas</h3>
+        <p>Calcula los días entre dos fechas y la diferencia entre fechas en años, meses y días, con el total de días y las semanas. También puedes sumar o restar días, semanas, meses y años a una fecha para saber qué día será —o fue— sin contar a mano.</p>
+      </article>
+    </div>
+    <h2 class="seo-faq-title">Preguntas frecuentes</h2>
+    <div class="faq-grid">
+      <details class="faq-item">
+        <summary>¿La calculadora online es gratis?</summary>
+        <p>Sí. Calculadora MiCs es una calculadora online gratuita: puedes usar los modos estándar, científico y de fechas sin pagar y sin registro.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Hay que registrarse o descargar algo para usarla?</summary>
+        <p>No. Es una calculadora virtual que funciona directamente en el navegador, sin descargar ni instalar nada, en el móvil, la tablet y el ordenador.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué diferencia hay entre la calculadora básica o estándar y la científica?</summary>
+        <p>La básica o estándar resuelve las cuentas del día a día (suma, resta, multiplicación, división, porcentajes, raíz cuadrada y potencias) con memoria e historial. La científica añade trigonometría, logaritmos, factorial, las constantes π y e, grados y radianes y notación científica.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cómo calculo los días entre dos fechas?</summary>
+        <p>Abre el modo Fechas, elige «Diferencia» y marca la fecha «Desde» y la fecha «Hasta»: verás la diferencia en años, meses y días, el total de días y las semanas. Con «Sumar o restar» puedes añadir o quitar días, semanas, meses y años a una fecha.</p>
+      </details>
+    </div>
   </section>
   <footer class="site-foot">
     <a class="foot-download" href="https://play.google.com/apps/testing/com.milliocreations.micscalculator" target="_blank" rel="noopener">Descargar App Móvil</a>
